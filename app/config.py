@@ -51,7 +51,7 @@ def get_settings() -> Settings:
         redis_url=os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0"),
         candidate=candidate,
         rate_mode=mode,
-        redis_max_connections=int(os.getenv("REDIS_MAX_CONNECTIONS", "50")),
+        redis_max_connections=int(os.getenv("REDIS_MAX_CONNECTIONS", "300")),
         redis_socket_timeout=float(os.getenv("REDIS_SOCKET_TIMEOUT", "2.0")),
         redis_socket_connect_timeout=float(
             os.getenv("REDIS_SOCKET_CONNECT_TIMEOUT", "2.0")

@@ -31,9 +31,10 @@ def apply(app: FastAPI) -> APIRouter:
         )
 
     builder = FastAPIRedis(app).lifespan()
-    # Global modes use the SDK's app-wide limiter (middleware).
-    # minimal / ip / user: one global counter. dual: global IP + per-route user.
-    if s.rate_mode in ("minimal", "ip", "user", "dual"):
+    # Global IP modes use the SDK's app-wide limiter (middleware).
+    # minimal / ip: one global IP counter; dual: global IP + per-route user.
+    # user mode must run after auth, so it uses shared-scope route dependencies.
+    if s.rate_mode in ("minimal", "ip", "dual"):
         first = rules_for(s.rate_mode, ROUTE_KEYS[0])[0]
         builder.rate_limiting(
             global_rate=first.rate,
@@ -41,8 +42,10 @@ def apply(app: FastAPI) -> APIRouter:
             identifier=_identifier(first.identity),
             fail_closed=s.fail_closed,
         )
-        if s.rate_mode != "dual":
+        if s.rate_mode in ("minimal", "ip"):
             return build_router()
+    else:
+        builder.rate_limiting()
 
     def dependencies(key: str) -> list[Depends]:
         rules = rules_for(s.rate_mode, key)

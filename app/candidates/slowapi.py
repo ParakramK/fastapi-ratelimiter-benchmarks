@@ -46,6 +46,8 @@ def apply(app: FastAPI) -> APIRouter:
     # middleware skips every route. shared_limit() decorators avoid that path and
     # give identical global semantics (one counter per shared scope).
     def wrap(key: str, handler: Handler) -> Handler:
+        # SlowAPI evaluates _route_limits in registration order, so register
+        # the IP rule before the user rule to match the other candidates.
         for rule in rules_for(s.rate_mode, key):
             handler = limiter.shared_limit(
                 rule.rate,
