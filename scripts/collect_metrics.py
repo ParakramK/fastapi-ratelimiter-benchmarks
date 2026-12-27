@@ -8,14 +8,15 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import subprocess
 from typing import Any
 
 import asyncpg
 import redis
 
-REDIS_URL = "redis://127.0.0.1:6379/0"
-PG_DSN = "postgresql://bench:bench@127.0.0.1:15432/bench"
+REDIS_URL = os.getenv("BENCH_REDIS_URL", "redis://127.0.0.1:6379/0")
+PG_DSN = os.getenv("BENCH_PG_DSN", "postgresql://bench:bench@127.0.0.1:15432/bench")
 
 _REDIS_COMMANDS = (
     "increx",

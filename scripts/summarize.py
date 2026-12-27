@@ -1,4 +1,4 @@
-"""Aggregate raw result.json files into results/summary.md (tables for REPORT.md)."""
+"""Aggregate raw result.json files into summary.md (tables for results.md)."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "results" / "raw"
-OUT = ROOT / "results" / "summary.md"
+OUT = ROOT / "summary.md"
 
 MODES = ["off", "minimal", "ip", "user", "dual", "endpoint", "high"]
 CAND_ORDER = ["baseline", "redis_sdk", "slowapi", "limits_direct"]

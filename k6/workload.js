@@ -54,7 +54,7 @@ function pick(endpoint) {
   // round-robin over users/iterations keeps per-user and per-IP load even
   const slot = (exec.vu.idInTest - 1 + exec.vu.iterationInScenario) % USERS.length;
   const user = USERS[slot];
-  const ip = `10.20.${Math.floor(slot / IP_COUNT)}.${(slot % IP_COUNT) + 1}`;
+  const ip = `10.20.0.${(slot % IP_COUNT) + 1}`;
   const headers = {
     Authorization: `Bearer ${user.token}`,
     "X-Forwarded-For": ip,

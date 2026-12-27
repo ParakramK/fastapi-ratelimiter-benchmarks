@@ -14,8 +14,9 @@ layer, workload, Redis server, and k6 load generator. No custom limiter engine
 is used; only the `limits` candidate has integration glue (key functions, rule
 loop, fail policy, 429).
 
-See [REPORT.md](REPORT.md) for measurements, the correctness matrix, and the
-recommendation.
+See [results.md](results.md) for measurements and the correctness matrix,
+[summary.md](summary.md) for generated tables, and
+[recommendations.md](recommendations.md) for the recommendation.
 
 ## Requirements
 

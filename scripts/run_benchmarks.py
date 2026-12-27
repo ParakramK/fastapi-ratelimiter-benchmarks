@@ -35,8 +35,10 @@ from scripts.collect_metrics import (  # noqa: E402
     redis_snapshot,
 )
 
-REDIS_URL = "redis://127.0.0.1:6379/0"
-DATABASE_URL = "postgresql+asyncpg://bench:bench@127.0.0.1:15432/bench"
+REDIS_URL = os.getenv("BENCH_REDIS_URL", "redis://127.0.0.1:6379/0")
+DATABASE_URL = os.getenv(
+    "BENCH_DATABASE_URL", "postgresql+asyncpg://bench:bench@127.0.0.1:15432/bench"
+)
 AUTH_SECRET = "benchmark-secret-do-not-use-in-prod"
 K6 = shutil.which("k6") or "k6"
 
@@ -51,6 +53,7 @@ def seed_db() -> None:
     proc = subprocess.run(
         [sys.executable, "-m", "scripts.seed"],
         cwd=ROOT,
+        env=os.environ | {"DATABASE_URL": DATABASE_URL},
         capture_output=True,
         text=True,
         check=False,
