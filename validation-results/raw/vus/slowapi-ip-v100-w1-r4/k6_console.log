@@ -1,0 +1,4 @@
+C vus=100 identity=default workload=mix rps=60.2 ok=7191 429=0 other=29 (4xx=0 5xx=27 timeout=2)
+
+time="2026-12-27T12:41:27+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:59080/orders\": read tcp 127.0.0.1:59358->127.0.0.1:59080: read: connection reset by peer"
+time="2026-12-27T12:41:29+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:59080/orders\": read tcp 127.0.0.1:59307->127.0.0.1:59080: read: connection reset by peer"

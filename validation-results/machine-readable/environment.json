@@ -1,0 +1,31 @@
+{
+ "platform": "macOS-27.3.1-arm64-arm-64bit",
+ "machine": "arm64",
+ "cpu_count": 10,
+ "python": "3.12.13",
+ "k6": "k6 v2.4.0 (commit/devel, go1.27.4, darwin/arm64)",
+ "docker": "29.8.2",
+ "hostname": "parakram-macbook-pro",
+ "versions": {
+  "fastapi": "0.168.5",
+  "uvicorn": "0.58.0",
+  "sqlalchemy": "2.1.10",
+  "asyncpg": "0.32.0",
+  "pydantic": "2.14.4",
+  "redis": "7.4.1",
+  "fastapi-redis-sdk": "0.10.0",
+  "slowapi": "0.1.10",
+  "limits": "5.8.0"
+ },
+ "app_config": {
+  "db_pool_size_per_worker": 10,
+  "db_max_overflow_per_worker": 10,
+  "db_pool_timeout_s": 30,
+  "db_potential_connections_per_worker": 20,
+  "redis_max_connections_per_worker": 300,
+  "redis_socket_timeout_s": 2.0,
+  "redis_socket_connect_timeout_s": 2.0,
+  "uvicorn_proxy_headers": true,
+  "forwarded_allow_ips": "127.0.0.1"
+ }
+}

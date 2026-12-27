@@ -14,7 +14,9 @@ from app.config import get_settings
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    sampler: _Sampler | None = start_sampler(engine, get_settings().metrics_dir or "")
+    sampler: _Sampler | None = start_sampler(
+        engine, get_settings().metrics_dir or "", app
+    )
     try:
         yield
     finally:

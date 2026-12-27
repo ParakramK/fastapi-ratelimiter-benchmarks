@@ -1,0 +1,2590 @@
+Rate-limit backend error for key 'rf:r:otp:ip:10.38.0.41' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1891, in execute
+    conn = await self.connection_pool.get_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/utils.py", line 230, in async_wrapper
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 1454, in get_connection
+    await self.ensure_connection(connection)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 1495, in ensure_connection
+    await connection.connect()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 346, in connect
+    await self.retry.call_with_retry(
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 410, in connect_check_health
+    await self.on_connect_check_health(check_health=check_health)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 567, in on_connect_check_health
+    await self.read_response()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:ip:10.38.0.11' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1891, in execute
+    conn = await self.connection_pool.get_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/utils.py", line 230, in async_wrapper
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 1454, in get_connection
+    await self.ensure_connection(connection)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 1495, in ensure_connection
+    await connection.connect()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 346, in connect
+    await self.retry.call_with_retry(
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 410, in connect_check_health
+    await self.on_connect_check_health(check_health=check_health)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 567, in on_connect_check_health
+    await self.read_response()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:ip:10.38.0.18' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1891, in execute
+    conn = await self.connection_pool.get_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/utils.py", line 230, in async_wrapper
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 1454, in get_connection
+    await self.ensure_connection(connection)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 1495, in ensure_connection
+    await connection.connect()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 346, in connect
+    await self.retry.call_with_retry(
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 410, in connect_check_health
+    await self.on_connect_check_health(check_health=check_health)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 567, in on_connect_check_health
+    await self.read_response()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:ip:10.38.0.36' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:account:acct:180' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:budget:global' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:account:acct:173' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:dest:dest:+15550000145' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:account:acct:168' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:account:acct:176' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:ip:10.38.0.13' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1891, in execute
+    conn = await self.connection_pool.get_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/utils.py", line 230, in async_wrapper
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 1454, in get_connection
+    await self.ensure_connection(connection)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 1495, in ensure_connection
+    await connection.connect()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 346, in connect
+    await self.retry.call_with_retry(
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 410, in connect_check_health
+    await self.on_connect_check_health(check_health=check_health)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 567, in on_connect_check_health
+    await self.read_response()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:ip:10.38.0.167' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1891, in execute
+    conn = await self.connection_pool.get_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/utils.py", line 230, in async_wrapper
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 1454, in get_connection
+    await self.ensure_connection(connection)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 1495, in ensure_connection
+    await connection.connect()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 346, in connect
+    await self.retry.call_with_retry(
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 410, in connect_check_health
+    await self.on_connect_check_health(check_health=check_health)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 567, in on_connect_check_health
+    await self.read_response()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:ip:10.38.0.186' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1891, in execute
+    conn = await self.connection_pool.get_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/utils.py", line 230, in async_wrapper
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 1454, in get_connection
+    await self.ensure_connection(connection)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 1495, in ensure_connection
+    await connection.connect()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 346, in connect
+    await self.retry.call_with_retry(
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 410, in connect_check_health
+    await self.on_connect_check_health(check_health=check_health)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 567, in on_connect_check_health
+    await self.read_response()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:account:acct:734' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:dest:dest:+15550000129' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:account:acct:761' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:account:acct:762' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:dest:dest:+15550000166' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:dest:dest:+15550000165' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:ip:10.38.0.116' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:ip:10.38.0.116' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:ip:10.38.0.100' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:ip:10.38.0.181' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:dest:dest:+15550000127' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:account:acct:717' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:account:acct:773' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:budget:global' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:account:acct:784' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:account:acct:733' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:dest:dest:+15550000148' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:dest:dest:+15550000006' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:dest:dest:+15550000190' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:account:acct:273' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:dest:dest:+15550000150' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:dest:dest:+15550000065' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:ip:10.38.0.148' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:account:acct:448' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:dest:dest:+15550000104' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:account:acct:467' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411
+Rate-limit backend error for key 'rf:r:otp:dest:dest:+15550000077' (fail_closed)
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 732, in read_response
+    response = await self._parser.read_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 82, in read_response
+    response = await self._read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 90, in _read_response
+    raw = await self._readline()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/_parsers/base.py", line 559, in _readline
+    data = await self._stream.readline()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 568, in readline
+    line = await self.readuntil(sep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 660, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 731, in read_response
+    async with async_timeout(read_timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 242, in hit
+    new_value, actual_incr, pttl_ms, backend = await self._execute(
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 294, in _execute
+    new_value, actual_incr, pttl_ms = await self._increx(
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis_fastapi/ratelimit_backend.py", line 339, in _increx
+    increx_result, pttl_ms = await pipe.execute()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1910, in execute
+    response = await conn.retry.call_with_retry(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 81, in call_with_retry
+    raise error
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/retry.py", line 69, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1787, in _execute_pipeline
+    await self.parse_response(connection, args[0], **options)
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 1815, in parse_response
+    result = await super().parse_response(connection, command_name, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/client.py", line 824, in parse_response
+    response = await connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py", line 750, in read_response
+    raise TimeoutError(f"Timeout reading from {host_error}")
+redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:16411

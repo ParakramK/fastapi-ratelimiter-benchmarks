@@ -17,6 +17,7 @@ import redis
 
 REDIS_URL = os.getenv("BENCH_REDIS_URL", "redis://127.0.0.1:6379/0")
 PG_DSN = os.getenv("BENCH_PG_DSN", "postgresql://bench:bench@127.0.0.1:15432/bench")
+REDIS_CONTAINER = os.getenv("BENCH_REDIS_CONTAINER", "bench-redis")
 
 _REDIS_COMMANDS = (
     "increx",
@@ -31,6 +32,34 @@ _REDIS_COMMANDS = (
     "ttl",
     "exists",
 )
+
+
+def redis_config() -> dict[str, Any]:
+    """Read-only Redis server configuration relevant to benchmark interpretation."""
+    r = redis.Redis.from_url(REDIS_URL)
+    try:
+        keys = (
+            "maxclients",
+            "timeout",
+            "tcp-keepalive",
+            "appendonly",
+            "appendfsync",
+            "maxmemory",
+            "maxmemory-policy",
+            "slowlog-log-slower-than",
+            "latency-tracking",
+            "save",
+        )
+        cfg = r.config_get(*keys)
+        info = r.info("server")
+        clients = r.info("clients")
+        return {
+            "redis_version": info.get("redis_version"),
+            "config": {k: v for k, v in cfg.items() if k in keys},
+            "maxclients": clients.get("maxclients", cfg.get("maxclients")),
+        }
+    finally:
+        r.close()
 
 
 def redis_prepare() -> dict[str, Any]:
@@ -71,6 +100,7 @@ def redis_snapshot() -> dict[str, Any]:
         "used_memory_bytes": used,
         "used_memory_peak_bytes": peak,
         "connected_clients": info.get("connected_clients"),
+        "blocked_clients": info.get("blocked_clients"),
         "total_commands_processed": info.get("total_commands_processed"),
         "keyspace_hits": info.get("keyspace_hits", 0),
         "keyspace_misses": info.get("keyspace_misses", 0),
@@ -108,15 +138,29 @@ async def _pg_state(reset: bool) -> dict[str, Any]:
             LIMIT 25
             """
         )
+        totals = await conn.fetchrow(
+            """
+            SELECT coalesce(sum(calls), 0) AS calls,
+                   coalesce(sum(total_exec_time), 0) AS total_exec_ms
+            FROM pg_stat_statements
+            """
+        )
+        total_calls = int(totals["calls"])
+        total_exec_ms = float(totals["total_exec_ms"])
         return {
             "db_size_bytes": int(size),
             "orders_count": int(orders),
             "connections": int(conns),
+            "pg_total_calls": total_calls,
+            "pg_total_exec_ms": round(total_exec_ms, 3),
+            "pg_mean_exec_ms": round(total_exec_ms / total_calls, 4)
+            if total_calls
+            else 0.0,
             "statements": [
                 {
                     "query": " ".join(r["query"].split())[:220],
                     "calls": int(r["calls"]),
-                    "total_exec_ms": round(float(r["total_exec_time"]) * 1000.0, 2),
+                    "total_exec_ms": round(float(r["total_exec_time"]), 3),
                     "mean_exec_ms": round(float(r["mean_exec_time"]), 4),
                     "rows": int(r["rows"]),
                 }
@@ -146,7 +190,7 @@ def docker_stats() -> list[dict[str, Any]]:
                 "--format",
                 "{{json .}}",
                 "bench-postgres",
-                "bench-redis",
+                REDIS_CONTAINER,
             ],
             capture_output=True,
             text=True,

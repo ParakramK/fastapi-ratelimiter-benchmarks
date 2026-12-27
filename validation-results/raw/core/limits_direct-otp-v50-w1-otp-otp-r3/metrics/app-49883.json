@@ -1,0 +1,1 @@
+{"pid": 49883, "loop_lag_ms": {"samples": 2935, "mean": 5.173, "p95": 24.285, "p99": 91.953, "max": 303.947}, "db_pool": {"pool_size": 10, "max_checkedout": 1, "max_overflow": 0}, "redis_pool": {"max_connections": 300, "max_in_use": 50, "peak_connections": 50, "utilization": 0.1667, "peak_utilization": 0.1667}, "otp_provider_calls": 2998}

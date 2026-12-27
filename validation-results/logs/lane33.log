@@ -1,0 +1,61 @@
+[lane 33 2026-12-27 12:28:03] task 1/6: Task(tag='core', candidate='limits_direct', mode='ip', identity='default', workload='mix', vus=50, workers=1) repeat=3
+[1/5] limits_direct-ip-v50-w1-r3 ...
+    ok=2487 429=0 err=2190 rps_ok=20.7 rps_429=0.0 rps_total=39.0 p95_ok=10271.5ms p95_429=0.0ms iters=7261 wall=237.2s exit=0
+task exit=0
+[lane 33 2026-12-27 12:32:01] task 2/6: Task(tag='core', candidate='redis_sdk', mode='user_tenant', identity='default', workload='mix', vus=50, workers=1) repeat=3
+[1/5] redis_sdk-user_tenant-v50-w1-r3 ...
+    ok=574 429=83587 err=263 rps_ok=4.8 rps_429=696.6 rps_total=703.5 p95_ok=1717.5ms p95_429=258.9ms iters=109275 wall=179.6s exit=0
+task exit=0
+[lane 33 2026-12-27 12:35:01] task 3/6: Task(tag='identity', candidate='slowapi', mode='dual', identity='nat', workload='mix', vus=50, workers=1) repeat=3
+[1/5] slowapi-dual-v50-w1-nat-r3 ...
+    ERROR TooManyConnectionsError: sorry, too many clients already
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/run_benchmarks.py", line 452, in <module>
+    main()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/run_benchmarks.py", line 412, in main
+    result = one_run(cfg, run_dir)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/run_benchmarks.py", line 330, in one_run
+    "postgres": pg_snapshot(),
+                ^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/collect_metrics.py", line 179, in pg_snapshot
+    return asyncio.run(_pg_state(reset=False))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/collect_metrics.py", line 123, in _pg_state
+    conn = await asyncpg.connect(PG_DSN)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1173, in __connect_addr
+    await connected
+asyncpg.exceptions.TooManyConnectionsError: sorry, too many clients already
+task exit=1
+ERROR lane 33 task failed: Task(tag='identity', candidate='slowapi', mode='dual', identity='nat', workload='mix', vus=50, workers=1)
+[lane 33 2026-12-27 12:38:08] task 4/6: Task(tag='identity', candidate='limits_direct', mode='dual', identity='anonymous', workload='mix', vus=50, workers=1) repeat=3
+[1/5] limits_direct-dual-v50-w1-anonymous-r3 ...
+    ok=14593 429=0 err=832 rps_ok=121.6 rps_429=0.0 rps_total=364.7 p95_ok=773.9ms p95_429=0.0ms iters=60137 wall=179.8s exit=0
+task exit=0
+[lane 33 2026-12-27 12:41:08] task 5/6: Task(tag='vus', candidate='redis_sdk', mode='ip', identity='default', workload='mix', vus=100, workers=1) repeat=3
+[1/5] redis_sdk-ip-v100-w1-r3 ...
+    ok=24561 429=0 err=0 rps_ok=204.7 rps_429=0.0 rps_total=204.7 p95_ok=1085.5ms p95_429=0.0ms iters=32043 wall=183.2s exit=0
+task exit=0
+[lane 33 2026-12-27 12:44:12] task 6/6: Task(tag='workers', candidate='baseline', mode='off', identity='default', workload='mix', vus=50, workers=4) repeat=3
+[1/5] baseline-off-v50-w4-r3 ...
+    ok=88842 429=0 err=3242 rps_ok=740.4 rps_429=0.0 rps_total=767.4 p95_ok=266.4ms p95_429=0.0ms iters=126564 wall=174.6s exit=0
+task exit=0

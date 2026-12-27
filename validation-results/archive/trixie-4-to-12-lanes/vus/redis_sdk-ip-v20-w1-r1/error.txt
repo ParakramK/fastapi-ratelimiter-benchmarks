@@ -1,0 +1,26 @@
+RuntimeError: seed failed: 
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/seed.py", line 116, in <module>
+    asyncio.run(main())
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/seed.py", line 88, in main
+    await conn.execute(
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connection.py", line 377, in execute
+    result = await self._protocol.query(query, timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 341, in query
+asyncpg.exceptions.DeadlockDetectedError: deadlock detected
+DETAIL:  Process 27209 waits for AccessExclusiveLock on relation 24149 of database 23368; blocked by process 27148.
+Process 27148 waits for AccessShareLock on relation 24186 of database 23368; blocked by process 27209.
+HINT:  See server log for query details.
+

@@ -1,0 +1,8 @@
+C vus=20 identity=default workload=mix rps=189.0 ok=22639 429=0 other=41 (4xx=0 5xx=36 timeout=5)
+
+time="2026-12-27T12:41:00+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:59634/orders\": read tcp 127.0.0.1:59686->127.0.0.1:59634: read: connection reset by peer"
+time="2026-12-27T12:41:27+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:59634/orders\": read tcp 127.0.0.1:61426->127.0.0.1:59634: read: connection reset by peer"
+time="2026-12-27T12:41:28+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:59634/orders\": read tcp 127.0.0.1:59685->127.0.0.1:59634: read: connection reset by peer"
+time="2026-12-27T12:41:28+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:59634/orders\": read tcp 127.0.0.1:61450->127.0.0.1:59634: read: connection reset by peer"
+time="2026-12-27T12:41:30+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:59634/orders\": read tcp 127.0.0.1:61863->127.0.0.1:59634: read: connection reset by peer"
+time="2026-12-27T12:41:30+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:59634/orders\": read tcp 127.0.0.1:61960->127.0.0.1:59634: read: connection reset by peer"

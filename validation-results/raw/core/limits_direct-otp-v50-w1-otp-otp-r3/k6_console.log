@@ -1,0 +1,2 @@
+otp vus=50 identity=otp workload=otp rps=378.9 ok=1998 429=43472 other=0 (4xx=0 5xx=0 timeout=0)
+

@@ -1,0 +1,3 @@
+E vus=50 identity=nat workload=mix rps=14.8 ok=1764 429=0 other=6 (4xx=0 5xx=5 timeout=1)
+
+time="2026-12-27T12:38:10+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:60043/orders\": read tcp 127.0.0.1:60244->127.0.0.1:60043: read: connection reset by peer"

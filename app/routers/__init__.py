@@ -10,6 +10,7 @@ from fastapi.routing import APIRoute
 from app.common.auth import get_optional_user
 from app.routers.dashboard import get_dashboard
 from app.routers.orders import create_order, list_orders
+from app.routers.otp import request_otp
 from app.routers.products import list_products
 from app.routers.users import get_me
 
@@ -21,6 +22,7 @@ ROUTES: tuple[tuple[str, str, str, Handler], ...] = (
     ("GET /orders", "GET", "/orders", list_orders),
     ("POST /orders", "POST", "/orders", create_order),
     ("GET /dashboard", "GET", "/dashboard", get_dashboard),
+    ("POST /otp/request", "POST", "/otp/request", request_otp),
 )
 ROUTE_KEYS: list[str] = [r[0] for r in ROUTES]
 

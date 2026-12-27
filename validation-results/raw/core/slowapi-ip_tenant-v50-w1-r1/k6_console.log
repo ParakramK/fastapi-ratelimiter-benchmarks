@@ -1,0 +1,18 @@
+ip_tenant vus=50 identity=default workload=mix rps=12.7 ok=604 429=748 other=168 (4xx=0 5xx=152 timeout=16)
+
+time="2026-12-27T12:33:32+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61604/orders\": read tcp 127.0.0.1:52632->127.0.0.1:61604: read: connection reset by peer"
+time="2026-12-27T12:33:56+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61604/orders\": read tcp 127.0.0.1:62660->127.0.0.1:61604: read: connection reset by peer"
+time="2026-12-27T12:33:56+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61604/orders\": read tcp 127.0.0.1:62633->127.0.0.1:61604: read: connection reset by peer"
+time="2026-12-27T12:33:58+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61604/orders\": read tcp 127.0.0.1:54331->127.0.0.1:61604: read: connection reset by peer"
+time="2026-12-27T12:33:58+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61604/orders\": read tcp 127.0.0.1:62630->127.0.0.1:61604: read: connection reset by peer"
+time="2026-12-27T12:34:00+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61604/orders\": read tcp 127.0.0.1:54490->127.0.0.1:61604: read: connection reset by peer"
+time="2026-12-27T12:34:01+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61604/orders\": read tcp 127.0.0.1:62628->127.0.0.1:61604: read: connection reset by peer"
+time="2026-12-27T12:34:03+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61604/orders\": read tcp 127.0.0.1:55108->127.0.0.1:61604: read: connection reset by peer"
+time="2026-12-27T12:34:03+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61604/orders\": read tcp 127.0.0.1:52841->127.0.0.1:61604: read: connection reset by peer"
+time="2026-12-27T12:34:04+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61604/orders\": read tcp 127.0.0.1:50468->127.0.0.1:61604: read: connection reset by peer"
+time="2026-12-27T12:34:04+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61604/orders\": read tcp 127.0.0.1:55362->127.0.0.1:61604: read: connection reset by peer"
+time="2026-12-27T12:34:05+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61604/orders\": read tcp 127.0.0.1:55178->127.0.0.1:61604: read: connection reset by peer"
+time="2026-12-27T12:34:05+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61604/orders\": read tcp 127.0.0.1:55629->127.0.0.1:61604: read: connection reset by peer"
+time="2026-12-27T12:34:07+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61604/orders\": read tcp 127.0.0.1:55650->127.0.0.1:61604: read: connection reset by peer"
+time="2026-12-27T12:34:09+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61604/orders\": read tcp 127.0.0.1:55631->127.0.0.1:61604: read: connection reset by peer"
+time="2026-12-27T12:34:12+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61604/orders\": read tcp 127.0.0.1:55630->127.0.0.1:61604: read: connection reset by peer"

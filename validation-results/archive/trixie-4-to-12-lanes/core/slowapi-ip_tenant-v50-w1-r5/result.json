@@ -1,0 +1,378 @@
+{
+ "config": {
+  "tag": "core",
+  "candidate": "slowapi",
+  "scenario": "ip_tenant",
+  "mode": "ip_tenant",
+  "identity": "default",
+  "workload": "mix",
+  "fail_mode": "open",
+  "vus": 50,
+  "workers": 1,
+  "repeat": 5,
+  "warmup": 30,
+  "measure": 120,
+  "cooldown": 10
+ },
+ "run_dir": "validation-results/raw/core/slowapi-ip_tenant-v50-w1-r5",
+ "timestamp_utc": "2026-12-27T06:19:46.285459+00:00",
+ "k6_exit_code": 0,
+ "k6_elapsed_s": 160.9,
+ "k6_stderr_tail": "",
+ "summary": {
+  "scenario": "ip_tenant",
+  "identity": "default",
+  "workload": "mix",
+  "vus": 50,
+  "warmup_s": 30,
+  "measure_s": 120,
+  "cooldown_s": 10,
+  "measured_requests": 11633,
+  "ok": 800,
+  "limited_429": 10833,
+  "other": 0,
+  "other_4xx": 0,
+  "other_5xx": 0,
+  "timeouts": 0,
+  "error": 0,
+  "rps_total": 96.94166666666666,
+  "rps_ok": 6.666666666666667,
+  "rps_429": 90.275,
+  "rps_error": 0,
+  "rps_4xx_other": 0,
+  "rps_5xx": 0,
+  "lat_ok_ms": {
+   "count": 800,
+   "avg": 1492.8951700000023,
+   "min": 150.871,
+   "med": 1365.4705,
+   "max": 10107.433,
+   "p90": 2922.4273000000007,
+   "p95": 3293.9405499999993,
+   "p99": 3957.5078
+  },
+  "lat_429_ms": {
+   "count": 10833,
+   "avg": 443.90361691128925,
+   "min": 69.658,
+   "med": 225.615,
+   "max": 2549.075,
+   "p90": 1093.5144,
+   "p95": 1399.5359999999998,
+   "p99": 2030.5081999999961
+  },
+  "lat_other_ms": {
+   "count": 0
+  },
+  "lat_4xx_ms": {
+   "count": 0
+  },
+  "lat_error_ms": {
+   "count": 0
+  },
+  "endpoints": {
+   "products": 4104,
+   "users_me": 2275,
+   "orders_get": 2379,
+   "orders_post": 1179,
+   "dashboard": 1696,
+   "otp": 0
+  },
+  "iterations": 17058,
+  "run_total": 17058,
+  "run_ok": 1200,
+  "run_429": 15858,
+  "run_other": 0,
+  "run_4xx": 0,
+  "run_5xx": 0,
+  "run_timeouts": 0,
+  "test_run_duration_ms": 160315.578
+ },
+ "monitor": {
+  "samples": 158,
+  "procs": 1,
+  "cpu_percent_mean": 11.9,
+  "cpu_percent_max": 43.8,
+  "rss_mb_mean": 63.6,
+  "rss_mb_max": 82.1,
+  "measure_samples": 119,
+  "cpu_percent_mean_measure": 10.7,
+  "cpu_percent_max_measure": 32.5,
+  "rss_mb_mean_measure": 62.1,
+  "rss_mb_max_measure": 82.1
+ },
+ "workers_metrics": [
+  {
+   "pid": 45952,
+   "loop_lag_ms": {
+    "samples": 725,
+    "mean": 174.863,
+    "p95": 779.989,
+    "p99": 1125.264,
+    "max": 1723.299
+   },
+   "db_pool": {
+    "pool_size": 10,
+    "max_checkedout": 20,
+    "max_overflow": 10
+   },
+   "redis_pool": {
+    "max_connections": 300,
+    "max_in_use": 0,
+    "peak_connections": 1,
+    "utilization": 0.0,
+    "peak_utilization": 0.0033
+   },
+   "otp_provider_calls": 0
+  }
+ ],
+ "otp_provider_calls_total": 0,
+ "redis_config": {
+  "redis_version": "8.12.2",
+  "config": {
+   "maxmemory-policy": "noeviction",
+   "maxmemory": "536870912",
+   "appendfsync": "everysec",
+   "maxclients": "1000",
+   "appendonly": "yes",
+   "tcp-keepalive": "300",
+   "timeout": "0",
+   "latency-tracking": "yes",
+   "save": "3600 1 300 100 60 10000",
+   "slowlog-log-slower-than": "1000"
+  },
+  "maxclients": 1000
+ },
+ "redis_before": {
+  "used_memory_bytes": 1414576,
+  "used_memory_human": "1.35M"
+ },
+ "redis_after": {
+  "used_memory_bytes": 1591456,
+  "used_memory_peak_bytes": 1633504,
+  "connected_clients": 1,
+  "blocked_clients": 0,
+  "total_commands_processed": 68408,
+  "keyspace_hits": 0,
+  "keyspace_misses": 0,
+  "rejected_connections": 0,
+  "evicted_keys": 0,
+  "slowlog_len": 25,
+  "commands": {
+   "incrby": {
+    "calls": 34118,
+    "usec": 71923,
+    "usec_per_call": 2.11
+   },
+   "evalsha": {
+    "calls": 34118,
+    "usec": 531380,
+    "usec_per_call": 15.57
+   },
+   "expire": {
+    "calls": 158,
+    "usec": 1104,
+    "usec_per_call": 6.99
+   }
+  }
+ },
+ "postgres": {
+  "db_size_bytes": 19429055,
+  "orders_count": 20131,
+  "connections": 1,
+  "pg_total_calls": 3408,
+  "pg_total_exec_ms": 4947.519,
+  "pg_mean_exec_ms": 1.4517,
+  "statements": [
+   {
+    "query": "COPY \"orders\"(\"id\", \"user_id\", \"status\", \"total\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 683.144,
+    "mean_exec_ms": 683.1443,
+    "rows": 20000
+   },
+   {
+    "query": "COPY \"orders\"(\"id\", \"user_id\", \"status\", \"total\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 603.49,
+    "mean_exec_ms": 603.4904,
+    "rows": 20000
+   },
+   {
+    "query": "COPY \"orders\"(\"id\", \"user_id\", \"status\", \"total\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 573.04,
+    "mean_exec_ms": 573.0404,
+    "rows": 20000
+   },
+   {
+    "query": "COPY \"orders\"(\"id\", \"user_id\", \"status\", \"total\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 561.239,
+    "mean_exec_ms": 561.2388,
+    "rows": 20000
+   },
+   {
+    "query": "COPY \"orders\"(\"id\", \"user_id\", \"status\", \"total\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 545.305,
+    "mean_exec_ms": 545.3053,
+    "rows": 20000
+   },
+   {
+    "query": "COPY \"orders\"(\"id\", \"user_id\", \"status\", \"total\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 543.454,
+    "mean_exec_ms": 543.4543,
+    "rows": 20000
+   },
+   {
+    "query": "COPY \"orders\"(\"id\", \"user_id\", \"status\", \"total\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 468.381,
+    "mean_exec_ms": 468.3814,
+    "rows": 20000
+   },
+   {
+    "query": "INSERT INTO orders (user_id, status, total, created_at) VALUES ($1::INTEGER, $2::VARCHAR, $3::NUMERIC(12, 2), $4::TIMESTAMP WITH TIME ZONE) RETURNING orders.id",
+    "calls": 76,
+    "total_exec_ms": 152.666,
+    "mean_exec_ms": 2.0088,
+    "rows": 76
+   },
+   {
+    "query": "COPY \"users\"(\"id\", \"email\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 94.727,
+    "mean_exec_ms": 94.7271,
+    "rows": 5000
+   },
+   {
+    "query": "SELECT count(*) AS count_1 FROM products WHERE products.status = $1::VARCHAR",
+    "calls": 264,
+    "total_exec_ms": 88.353,
+    "mean_exec_ms": 0.3347,
+    "rows": 264
+   },
+   {
+    "query": "COPY \"users\"(\"id\", \"email\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 75.566,
+    "mean_exec_ms": 75.5659,
+    "rows": 5000
+   },
+   {
+    "query": "COPY \"users\"(\"id\", \"email\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 62.268,
+    "mean_exec_ms": 62.2683,
+    "rows": 5000
+   },
+   {
+    "query": "COPY \"products\"(\"id\", \"name\", \"description\", \"price\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 42.991,
+    "mean_exec_ms": 42.9911,
+    "rows": 2000
+   },
+   {
+    "query": "SELECT orders.id, orders.user_id, orders.status, orders.total, orders.created_at FROM orders WHERE orders.user_id = $1::INTEGER ORDER BY orders.created_at DESC, orders.id DESC LIMIT $2::INTEGER",
+    "calls": 107,
+    "total_exec_ms": 35.889,
+    "mean_exec_ms": 0.3354,
+    "rows": 426
+   },
+   {
+    "query": "COPY \"users\"(\"id\", \"email\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 35.757,
+    "mean_exec_ms": 35.7568,
+    "rows": 5000
+   },
+   {
+    "query": "COPY \"users\"(\"id\", \"email\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 33.15,
+    "mean_exec_ms": 33.1503,
+    "rows": 5000
+   },
+   {
+    "query": "COPY \"users\"(\"id\", \"email\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 32.891,
+    "mean_exec_ms": 32.8907,
+    "rows": 5000
+   },
+   {
+    "query": "COPY \"products\"(\"id\", \"name\", \"description\", \"price\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 31.44,
+    "mean_exec_ms": 31.4405,
+    "rows": 2000
+   },
+   {
+    "query": "COPY \"products\"(\"id\", \"name\", \"description\", \"price\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 29.343,
+    "mean_exec_ms": 29.3425,
+    "rows": 2000
+   },
+   {
+    "query": "COPY \"users\"(\"id\", \"email\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 28.762,
+    "mean_exec_ms": 28.7623,
+    "rows": 5000
+   },
+   {
+    "query": "INSERT INTO order_items (order_id, product_id, quantity, unit_price) SELECT p0::INTEGER, p1::INTEGER, p2::INTEGER, p3::NUMERIC(10, 2) FROM (VALUES ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::NUMERIC(10, 2), $9), ($5::INT",
+    "calls": 76,
+    "total_exec_ms": 27.082,
+    "mean_exec_ms": 0.3563,
+    "rows": 152
+   },
+   {
+    "query": "SELECT products.name, sum(order_items.quantity) AS sum_1, sum(order_items.quantity * order_items.unit_price) AS sum_2 FROM order_items JOIN orders ON orders.id = order_items.order_id JOIN products ON products.id = order_",
+    "calls": 107,
+    "total_exec_ms": 24.072,
+    "mean_exec_ms": 0.225,
+    "rows": 518
+   },
+   {
+    "query": "COPY \"products\"(\"id\", \"name\", \"description\", \"price\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 20.433,
+    "mean_exec_ms": 20.4335,
+    "rows": 2000
+   },
+   {
+    "query": "COPY \"products\"(\"id\", \"name\", \"description\", \"price\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 18.861,
+    "mean_exec_ms": 18.8606,
+    "rows": 2000
+   },
+   {
+    "query": "COPY \"products\"(\"id\", \"name\", \"description\", \"price\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 17.405,
+    "mean_exec_ms": 17.4049,
+    "rows": 2000
+   }
+  ]
+ },
+ "docker_stats": [
+  {
+   "name": "bench-postgres",
+   "cpu_percent": "101.59%",
+   "mem_usage": "344.2MiB / 7.816GiB",
+   "mem_percent": "4.30%"
+  },
+  {
+   "name": "bench-redis-l3",
+   "cpu_percent": "0.29%",
+   "mem_usage": "9.449MiB / 7.816GiB",
+   "mem_percent": "0.12%"
+  }
+ ]
+}

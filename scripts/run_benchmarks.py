@@ -31,6 +31,7 @@ from scripts.collect_metrics import (  # noqa: E402
     docker_stats,
     pg_prepare,
     pg_snapshot,
+    redis_config,
     redis_prepare,
     redis_snapshot,
 )
@@ -117,12 +118,12 @@ class ProcessMonitor(threading.Thread):
                 {"t": round(time.monotonic() - t0, 2), "cpu_percent": round(cpu, 1), "rss_mb": round(rss / 1048576, 1), "procs": n}
             )
 
-    def summary(self) -> dict[str, Any]:
+    def summary(self, window: tuple[float, float] | None = None) -> dict[str, Any]:
         if not self.samples:
             return {"samples": 0}
         cpus = [s["cpu_percent"] for s in self.samples]
         rss = [s["rss_mb"] for s in self.samples]
-        return {
+        out: dict[str, Any] = {
             "samples": len(self.samples),
             "procs": max(s["procs"] for s in self.samples),
             "cpu_percent_mean": round(sum(cpus) / len(cpus), 1),
@@ -130,6 +131,23 @@ class ProcessMonitor(threading.Thread):
             "rss_mb_mean": round(sum(rss) / len(rss), 1),
             "rss_mb_max": round(max(rss), 1),
         }
+        # Measure-window slice only (monitor t0 is ~k6 process launch; k6
+        # scenario start lags by a fraction of a second).
+        if window is not None:
+            lo, hi = window
+            mc = [s["cpu_percent"] for s in self.samples if lo <= s["t"] < hi]
+            mr = [s["rss_mb"] for s in self.samples if lo <= s["t"] < hi]
+            if mc:
+                out.update(
+                    {
+                        "measure_samples": len(mc),
+                        "cpu_percent_mean_measure": round(sum(mc) / len(mc), 1),
+                        "cpu_percent_max_measure": round(max(mc), 1),
+                        "rss_mb_mean_measure": round(sum(mr) / len(mr), 1),
+                        "rss_mb_max_measure": round(max(mr), 1),
+                    }
+                )
+        return out
 
 
 def start_app(
@@ -141,6 +159,7 @@ def start_app(
     warmup: int,
     measure: int,
     cooldown: int,
+    fail_mode: str = "open",
 ) -> tuple[subprocess.Popen[bytes], Any, Path]:
     metrics_dir = run_dir / "metrics"
     metrics_dir.mkdir(parents=True, exist_ok=True)
@@ -150,7 +169,7 @@ def start_app(
             "PYTHONPATH": str(ROOT),
             "CANDIDATE": candidate,
             "RATE_MODE": mode,
-            "RATE_FAIL_MODE": "open",
+            "RATE_FAIL_MODE": fail_mode,
             "DATABASE_URL": DATABASE_URL,
             "REDIS_URL": REDIS_URL,
             "REDIS_MAX_CONNECTIONS": "300",
@@ -216,6 +235,7 @@ def one_run(cfg: dict[str, Any], run_dir: Path) -> dict[str, Any]:
     seed_db()
     redis_before = redis_prepare()
     pg_prepare()
+    redis_cfg = redis_config()
     port = free_port()
     app_proc, log, metrics_dir = start_app(
         cfg["candidate"],
@@ -226,6 +246,7 @@ def one_run(cfg: dict[str, Any], run_dir: Path) -> dict[str, Any]:
         cfg["warmup"],
         cfg["measure"],
         cfg["cooldown"],
+        cfg.get("fail_mode", "open"),
     )
     # drop the readiness probe hit and any connect noise before measuring
     try:
@@ -237,6 +258,7 @@ def one_run(cfg: dict[str, Any], run_dir: Path) -> dict[str, Any]:
     monitor = ProcessMonitor(app_proc.pid)
     monitor.start()
     summary_path = run_dir / "summary.json"
+    raw_metrics_path = run_dir / "k6_raw_metrics.json"
     k6_env = os.environ.copy()
     k6_env.update(
         {
@@ -246,7 +268,10 @@ def one_run(cfg: dict[str, Any], run_dir: Path) -> dict[str, Any]:
             "COOLDOWN": str(cfg["cooldown"]),
             "BASE_URL": f"http://127.0.0.1:{port}",
             "OUT": str(summary_path),
+            "RAW_OUT": str(raw_metrics_path),
             "SCENARIO": cfg["scenario"],
+            "IDENTITY": cfg.get("identity", "default"),
+            "WORKLOAD": cfg.get("workload", "mix"),
         }
     )
     started = time.monotonic()
@@ -275,17 +300,31 @@ def one_run(cfg: dict[str, Any], run_dir: Path) -> dict[str, Any]:
             workers_metrics.append(json.loads(f.read_text()))
         except Exception as exc:
             workers_metrics.append({"file": f.name, "error": str(exc)})
+    provider_calls = sum(
+        int(w.get("otp_provider_calls", 0))
+        for w in workers_metrics
+        if isinstance(w, dict)
+    )
+
+    try:
+        rel_run_dir = str(run_dir.relative_to(ROOT))
+    except ValueError:
+        rel_run_dir = str(run_dir)
 
     result = {
         "config": cfg,
-        "run_dir": str(run_dir.relative_to(ROOT)),
+        "run_dir": rel_run_dir,
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "k6_exit_code": k6.returncode,
         "k6_elapsed_s": round(elapsed, 2),
         "k6_stderr_tail": k6.stderr[-2000:],
         "summary": summary,
-        "monitor": monitor.summary(),
+        "monitor": monitor.summary(
+            window=(float(cfg["warmup"]), float(cfg["warmup"] + cfg["measure"]))
+        ),
         "workers_metrics": workers_metrics,
+        "otp_provider_calls_total": provider_calls,
+        "redis_config": redis_cfg,
         "redis_before": redis_before,
         "redis_after": redis_snapshot(),
         "postgres": pg_snapshot(),
@@ -298,12 +337,18 @@ def one_run(cfg: dict[str, Any], run_dir: Path) -> dict[str, Any]:
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser()
-    p.add_argument("--tag", required=True, help="subdirectory under results/raw")
+    p.add_argument("--tag", required=True, help="subdirectory under out-root")
+    p.add_argument("--out-root", default="results/raw", help="raw output root (relative to repo)")
     p.add_argument("--candidates", default="redis_sdk,slowapi,limits_direct")
     p.add_argument("--modes", default="minimal,ip,user,dual,endpoint,high")
+    p.add_argument("--identity", default="default")
+    p.add_argument("--workload", default="mix")
+    p.add_argument("--fail-mode", default="open", choices=("open", "closed"))
     p.add_argument("--vus", default="1", help="comma-separated VU levels")
     p.add_argument("--workers", default="1", help="comma-separated worker counts")
     p.add_argument("--repeats", type=int, default=1)
+    p.add_argument("--only-repeat", type=int, default=None,
+                   help="run only this 1-based repeat index (for parallel repeat lanes)")
     p.add_argument("--warmup", type=int, default=30)
     p.add_argument("--measure", type=int, default=120)
     p.add_argument("--cooldown", type=int, default=10)
@@ -313,7 +358,10 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    base = ROOT / "results" / "raw" / args.tag
+    out_root = Path(args.out_root)
+    if not out_root.is_absolute():
+        out_root = ROOT / out_root
+    base = out_root / args.tag
     base.mkdir(parents=True, exist_ok=True)
     candidates = [c.strip() for c in args.candidates.split(",") if c.strip()]
     modes = [m.strip() for m in args.modes.split(",") if m.strip()]
@@ -330,7 +378,14 @@ def main() -> None:
             for vus in vus_levels:
                 for workers in worker_levels:
                     for rep in range(1, args.repeats + 1):
-                        name = f"{candidate}-{mode}-v{vus}-w{workers}-r{rep}"
+                        if args.only_repeat is not None and rep != args.only_repeat:
+                            continue
+                        suffix = ""
+                        if args.identity != "default":
+                            suffix += f"-{args.identity}"
+                        if args.workload != "mix":
+                            suffix += f"-{args.workload}"
+                        name = f"{candidate}-{mode}-v{vus}-w{workers}{suffix}-r{rep}"
                         run_dir = base / name
                         done += 1
                         if args.skip_existing and (run_dir / "result.json").exists():
@@ -341,6 +396,9 @@ def main() -> None:
                             "candidate": candidate,
                             "scenario": scenario_for(candidate, mode),
                             "mode": mode,
+                            "identity": args.identity,
+                            "workload": args.workload,
+                            "fail_mode": args.fail_mode,
                             "vus": vus,
                             "workers": workers,
                             "repeat": rep,
@@ -355,8 +413,13 @@ def main() -> None:
                             s = result.get("summary") or {}
                             print(
                                 f"    ok={s.get('ok')} 429={s.get('limited_429')} "
-                                f"rps={s.get('rps_total', 0):.1f} "
+                                f"err={s.get('error')} "
+                                f"rps_ok={s.get('rps_ok', 0):.1f} "
+                                f"rps_429={s.get('rps_429', 0):.1f} "
+                                f"rps_total={s.get('rps_total', 0):.1f} "
                                 f"p95_ok={s.get('lat_ok_ms', {}).get('p95', 0):.1f}ms "
+                                f"p95_429={s.get('lat_429_ms', {}).get('p95', 0):.1f}ms "
+                                f"iters={s.get('iterations')} "
                                 f"wall={time.monotonic() - t0:.1f}s exit={result['k6_exit_code']}",
                                 flush=True,
                             )

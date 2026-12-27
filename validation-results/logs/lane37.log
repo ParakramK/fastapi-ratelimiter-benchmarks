@@ -1,0 +1,203 @@
+[lane 37 2026-12-27 12:28:04] task 1/6: Task(tag='core', candidate='redis_sdk', mode='user', identity='default', workload='mix', vus=50, workers=1) repeat=2
+[1/5] redis_sdk-user-v50-w1-r2 ...
+    ok=1646 429=0 err=1902 rps_ok=13.7 rps_429=0.0 rps_total=29.6 p95_ok=7568.3ms p95_429=0.0ms iters=4918 wall=241.9s exit=0
+task exit=0
+[lane 37 2026-12-27 12:32:06] task 2/6: Task(tag='core', candidate='slowapi', mode='user_tenant', identity='default', workload='mix', vus=50, workers=1) repeat=2
+[1/5] slowapi-user_tenant-v50-w1-r2 ...
+    ok=676 429=2084 err=121 rps_ok=5.6 rps_429=17.4 rps_total=24.0 p95_ok=8911.4ms p95_429=4403.4ms iters=3497 wall=187.9s exit=0
+task exit=0
+[lane 37 2026-12-27 12:35:15] task 3/6: Task(tag='identity', candidate='limits_direct', mode='dual', identity='nat', workload='mix', vus=50, workers=1) repeat=2
+[1/5] limits_direct-dual-v50-w1-nat-r2 ...
+    ok=13208 429=0 err=0 rps_ok=110.1 rps_429=0.0 rps_total=110.1 p95_ok=1175.6ms p95_429=0.0ms iters=17155 wall=181.6s exit=0
+task exit=0
+[lane 37 2026-12-27 12:38:17] task 4/6: Task(tag='vus', candidate='redis_sdk', mode='ip', identity='default', workload='mix', vus=1, workers=1) repeat=2
+[1/5] redis_sdk-ip-v1-w1-r2 ...
+    ERROR TooManyConnectionsError: sorry, too many clients already
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/run_benchmarks.py", line 452, in <module>
+    main()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/run_benchmarks.py", line 412, in main
+    result = one_run(cfg, run_dir)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/run_benchmarks.py", line 237, in one_run
+    pg_prepare()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/collect_metrics.py", line 175, in pg_prepare
+    asyncio.run(_pg_reset())
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/collect_metrics.py", line 115, in _pg_reset
+    conn = await asyncpg.connect(PG_DSN)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1173, in __connect_addr
+    await connected
+asyncpg.exceptions.TooManyConnectionsError: sorry, too many clients already
+task exit=1
+ERROR lane 37 task failed: Task(tag='vus', candidate='redis_sdk', mode='ip', identity='default', workload='mix', vus=1, workers=1)
+[lane 37 2026-12-27 12:38:32] task 5/6: Task(tag='vus', candidate='slowapi', mode='ip', identity='default', workload='mix', vus=100, workers=1) repeat=2
+[1/5] slowapi-ip-v100-w1-r2 ...
+    ERROR RuntimeError: seed failed: 
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/seed.py", line 116, in <module>
+    asyncio.run(main())
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/seed.py", line 82, in main
+    conn = await asyncpg.connect(_dsn())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1173, in __connect_addr
+    await connected
+asyncpg.exceptions.TooManyConnectionsError: sorry, too many clients already
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/run_benchmarks.py", line 452, in <module>
+    main()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/run_benchmarks.py", line 412, in main
+    result = one_run(cfg, run_dir)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/run_benchmarks.py", line 235, in one_run
+    seed_db()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/run_benchmarks.py", line 63, in seed_db
+    raise RuntimeError(f"seed failed: {proc.stdout}\n{proc.stderr}")
+RuntimeError: seed failed: 
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/seed.py", line 116, in <module>
+    asyncio.run(main())
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/seed.py", line 82, in main
+    conn = await asyncpg.connect(_dsn())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1173, in __connect_addr
+    await connected
+asyncpg.exceptions.TooManyConnectionsError: sorry, too many clients already
+
+task exit=1
+ERROR lane 37 task failed: Task(tag='vus', candidate='slowapi', mode='ip', identity='default', workload='mix', vus=100, workers=1)
+[lane 37 2026-12-27 12:38:33] task 6/6: Task(tag='workers', candidate='redis_sdk', mode='ip', identity='default', workload='mix', vus=50, workers=4) repeat=2
+[1/5] redis_sdk-ip-v50-w4-r2 ...
+    ERROR RuntimeError: seed failed: 
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/seed.py", line 116, in <module>
+    asyncio.run(main())
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/seed.py", line 82, in main
+    conn = await asyncpg.connect(_dsn())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1173, in __connect_addr
+    await connected
+asyncpg.exceptions.TooManyConnectionsError: sorry, too many clients already
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/run_benchmarks.py", line 452, in <module>
+    main()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/run_benchmarks.py", line 412, in main
+    result = one_run(cfg, run_dir)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/run_benchmarks.py", line 235, in one_run
+    seed_db()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/run_benchmarks.py", line 63, in seed_db
+    raise RuntimeError(f"seed failed: {proc.stdout}\n{proc.stderr}")
+RuntimeError: seed failed: 
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/seed.py", line 116, in <module>
+    asyncio.run(main())
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/seed.py", line 82, in main
+    conn = await asyncpg.connect(_dsn())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1173, in __connect_addr
+    await connected
+asyncpg.exceptions.TooManyConnectionsError: sorry, too many clients already
+
+task exit=1
+ERROR lane 37 task failed: Task(tag='workers', candidate='redis_sdk', mode='ip', identity='default', workload='mix', vus=50, workers=4)

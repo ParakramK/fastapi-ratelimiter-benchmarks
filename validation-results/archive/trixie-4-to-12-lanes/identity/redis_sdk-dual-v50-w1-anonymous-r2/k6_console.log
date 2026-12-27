@@ -1,0 +1,2 @@
+E vus=50 identity=anonymous workload=mix rps=746.0 ok=31206 429=0 other=58319 (4xx=58319 5xx=0 timeout=0)
+

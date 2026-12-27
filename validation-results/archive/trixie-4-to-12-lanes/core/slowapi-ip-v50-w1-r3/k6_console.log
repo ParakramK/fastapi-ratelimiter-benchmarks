@@ -1,0 +1,2 @@
+C vus=50 identity=default workload=mix rps=620.3 ok=29696 429=44734 other=0 (4xx=0 5xx=0 timeout=0)
+

@@ -1,0 +1,24 @@
+[lane 10 2026-12-27 12:27:59] task 1/6: Task(tag='core', candidate='redis_sdk', mode='minimal', identity='default', workload='mix', vus=50, workers=1) repeat=5
+[1/5] redis_sdk-minimal-v50-w1-r5 ...
+    ok=2101 429=0 err=1701 rps_ok=17.5 rps_429=0.0 rps_total=31.7 p95_ok=5602.3ms p95_429=0.0ms iters=4977 wall=224.1s exit=0
+task exit=0
+[lane 10 2026-12-27 12:31:43] task 2/6: Task(tag='core', candidate='slowapi', mode='dual', identity='default', workload='mix', vus=50, workers=1) repeat=5
+[1/5] slowapi-dual-v50-w1-r5 ...
+    ok=1631 429=0 err=3 rps_ok=13.6 rps_429=0.0 rps_total=13.6 p95_ok=7031.8ms p95_429=0.0ms iters=2712 wall=181.5s exit=0
+task exit=0
+[lane 10 2026-12-27 12:34:45] task 3/6: Task(tag='core', candidate='limits_direct', mode='api_key', identity='default', workload='mix', vus=50, workers=1) repeat=5
+[1/5] limits_direct-api_key-v50-w1-r5 ...
+    ok=1082 429=95904 err=0 rps_ok=9.0 rps_429=799.2 rps_total=808.2 p95_ok=2301.8ms p95_429=236.2ms iters=132857 wall=175.5s exit=0
+task exit=0
+[lane 10 2026-12-27 12:37:41] task 4/6: Task(tag='identity', candidate='redis_sdk', mode='dual', identity='rotating_ip', workload='mix', vus=50, workers=1) repeat=5
+[1/5] redis_sdk-dual-v50-w1-rotating_ip-r5 ...
+    ok=6781 429=15349 err=1997 rps_ok=56.5 rps_429=127.9 rps_total=201.1 p95_ok=1324.3ms p95_429=344.4ms iters=29778 wall=179.3s exit=0
+task exit=0
+[lane 10 2026-12-27 12:40:40] task 5/6: Task(tag='vus', candidate='slowapi', mode='ip', identity='default', workload='mix', vus=10, workers=1) repeat=5
+[1/5] slowapi-ip-v10-w1-r5 ...
+    ok=6259 429=0 err=0 rps_ok=52.2 rps_429=0.0 rps_total=52.2 p95_ok=708.3ms p95_429=0.0ms iters=8373 wall=177.1s exit=0
+task exit=0
+[lane 10 2026-12-27 12:43:38] task 6/6: Task(tag='vus', candidate='limits_direct', mode='ip', identity='default', workload='mix', vus=250, workers=1) repeat=5
+[1/5] limits_direct-ip-v250-w1-r5 ...
+    ok=14074 429=0 err=804 rps_ok=117.3 rps_429=0.0 rps_total=124.0 p95_ok=4594.8ms p95_429=0.0ms iters=21337 wall=186.4s exit=0
+task exit=0

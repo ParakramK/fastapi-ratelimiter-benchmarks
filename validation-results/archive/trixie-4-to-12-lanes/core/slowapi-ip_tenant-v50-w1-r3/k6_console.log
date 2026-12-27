@@ -1,0 +1,2 @@
+ip_tenant vus=50 identity=default workload=mix rps=73.2 ok=694 429=8093 other=0 (4xx=0 5xx=0 timeout=0)
+

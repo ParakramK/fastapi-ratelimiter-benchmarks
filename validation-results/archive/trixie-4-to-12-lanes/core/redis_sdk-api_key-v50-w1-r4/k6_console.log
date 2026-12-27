@@ -1,0 +1,2 @@
+api_key vus=50 identity=default workload=mix rps=1134.7 ok=1001 429=135166 other=0 (4xx=0 5xx=0 timeout=0)
+

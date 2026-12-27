@@ -7,14 +7,14 @@ from fastapi import APIRouter, FastAPI
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
-from app.candidates.policy import KeyFunc, rules_for
-from app.common.auth import client_ip, user_identity
+from app.candidates.policy import KeyFunc, key_func, rules_for
+from app.common.auth import client_ip
 from app.config import get_settings
 from app.routers import Handler, build_router
 
 
 def _key_func(identity: str) -> KeyFunc:
-    return client_ip if identity == "ip" else user_identity
+    return key_func(identity)
 
 
 def apply(app: FastAPI) -> APIRouter:
@@ -29,6 +29,7 @@ def apply(app: FastAPI) -> APIRouter:
         socket_timeout=s.redis_socket_timeout,
         socket_connect_timeout=s.redis_socket_connect_timeout,
     )
+    app.state.redis_pool = pool
     limiter = Limiter(
         key_func=client_ip,
         storage_uri=s.redis_url,
@@ -46,8 +47,8 @@ def apply(app: FastAPI) -> APIRouter:
     # middleware skips every route. shared_limit() decorators avoid that path and
     # give identical global semantics (one counter per shared scope).
     def wrap(key: str, handler: Handler) -> Handler:
-        # SlowAPI evaluates _route_limits in registration order, so register
-        # the IP rule before the user rule to match the other candidates.
+        # SlowAPI evaluates _route_limits in registration order, matching the
+        # rule order used by the other candidates (IP/account/destination/budget).
         for rule in rules_for(s.rate_mode, key):
             handler = limiter.shared_limit(
                 rule.rate,

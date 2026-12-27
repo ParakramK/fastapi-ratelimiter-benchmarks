@@ -1,0 +1,378 @@
+{
+ "config": {
+  "tag": "core",
+  "candidate": "limits_direct",
+  "scenario": "api_key",
+  "mode": "api_key",
+  "identity": "default",
+  "workload": "mix",
+  "fail_mode": "open",
+  "vus": 50,
+  "workers": 1,
+  "repeat": 2,
+  "warmup": 30,
+  "measure": 120,
+  "cooldown": 10
+ },
+ "run_dir": "validation-results/raw/core/limits_direct-api_key-v50-w1-r2",
+ "timestamp_utc": "2026-12-27T06:16:55.849477+00:00",
+ "k6_exit_code": 0,
+ "k6_elapsed_s": 160.56,
+ "k6_stderr_tail": "",
+ "summary": {
+  "scenario": "api_key",
+  "identity": "default",
+  "workload": "mix",
+  "vus": 50,
+  "warmup_s": 30,
+  "measure_s": 120,
+  "cooldown_s": 10,
+  "measured_requests": 169204,
+  "ok": 1003,
+  "limited_429": 168201,
+  "other": 0,
+  "other_4xx": 0,
+  "other_5xx": 0,
+  "timeouts": 0,
+  "error": 0,
+  "rps_total": 1410.0333333333333,
+  "rps_ok": 8.358333333333333,
+  "rps_429": 1401.675,
+  "rps_error": 0,
+  "rps_4xx_other": 0,
+  "rps_5xx": 0,
+  "lat_ok_ms": {
+   "count": 1003,
+   "avg": 299.8835892323032,
+   "min": 4.78,
+   "med": 218.078,
+   "max": 9255.408,
+   "p90": 564.617,
+   "p95": 754.9467999999998,
+   "p99": 1705.59544
+  },
+  "lat_429_ms": {
+   "count": 168201,
+   "avg": 33.77651761285609,
+   "min": 0.509,
+   "med": 11.681,
+   "max": 1651.765,
+   "p90": 59.402,
+   "p95": 208.316,
+   "p99": 275.488
+  },
+  "lat_other_ms": {
+   "count": 0
+  },
+  "lat_4xx_ms": {
+   "count": 0
+  },
+  "lat_error_ms": {
+   "count": 0
+  },
+  "endpoints": {
+   "products": 59134,
+   "users_me": 33732,
+   "orders_get": 33691,
+   "orders_post": 17046,
+   "dashboard": 25601,
+   "otp": 0
+  },
+  "iterations": 228061,
+  "run_total": 228061,
+  "run_ok": 1510,
+  "run_429": 226551,
+  "run_other": 0,
+  "run_4xx": 0,
+  "run_5xx": 0,
+  "run_timeouts": 0,
+  "test_run_duration_ms": 160087.232
+ },
+ "monitor": {
+  "samples": 158,
+  "procs": 1,
+  "cpu_percent_mean": 51.7,
+  "cpu_percent_max": 91.4,
+  "rss_mb_mean": 78.2,
+  "rss_mb_max": 84.3,
+  "measure_samples": 119,
+  "cpu_percent_mean_measure": 51.0,
+  "cpu_percent_max_measure": 70.3,
+  "rss_mb_mean_measure": 77.7,
+  "rss_mb_max_measure": 81.1
+ },
+ "workers_metrics": [
+  {
+   "pid": 45649,
+   "loop_lag_ms": {
+    "samples": 2550,
+    "mean": 13.409,
+    "p95": 58.488,
+    "p99": 120.423,
+    "max": 235.788
+   },
+   "db_pool": {
+    "pool_size": 10,
+    "max_checkedout": 20,
+    "max_overflow": 10
+   },
+   "redis_pool": {
+    "max_connections": 300,
+    "max_in_use": 50,
+    "peak_connections": 50,
+    "utilization": 0.1667,
+    "peak_utilization": 0.1667
+   },
+   "otp_provider_calls": 0
+  }
+ ],
+ "otp_provider_calls_total": 0,
+ "redis_config": {
+  "redis_version": "8.12.2",
+  "config": {
+   "maxmemory-policy": "noeviction",
+   "timeout": "0",
+   "maxclients": "1000",
+   "maxmemory": "536870912",
+   "tcp-keepalive": "300",
+   "latency-tracking": "yes",
+   "slowlog-log-slower-than": "1000",
+   "save": "3600 1 300 100 60 10000",
+   "appendfsync": "everysec",
+   "appendonly": "yes"
+  },
+  "maxclients": 1000
+ },
+ "redis_before": {
+  "used_memory_bytes": 1467776,
+  "used_memory_human": "1.40M"
+ },
+ "redis_after": {
+  "used_memory_bytes": 1669352,
+  "used_memory_peak_bytes": 2162320,
+  "connected_clients": 1,
+  "blocked_clients": 0,
+  "total_commands_processed": 456278,
+  "keyspace_hits": 0,
+  "keyspace_misses": 0,
+  "rejected_connections": 0,
+  "evicted_keys": 0,
+  "slowlog_len": 201,
+  "commands": {
+   "evalsha": {
+    "calls": 228062,
+    "usec": 2114592,
+    "usec_per_call": 9.27
+   },
+   "expire": {
+    "calls": 16,
+    "usec": 124,
+    "usec_per_call": 7.75
+   },
+   "incrby": {
+    "calls": 228062,
+    "usec": 245959,
+    "usec_per_call": 1.08
+   }
+  }
+ },
+ "postgres": {
+  "db_size_bytes": 19281599,
+  "orders_count": 20158,
+  "connections": 1,
+  "pg_total_calls": 3146,
+  "pg_total_exec_ms": 4983.882,
+  "pg_mean_exec_ms": 1.5842,
+  "statements": [
+   {
+    "query": "COPY \"orders\"(\"id\", \"user_id\", \"status\", \"total\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 655.239,
+    "mean_exec_ms": 655.239,
+    "rows": 20000
+   },
+   {
+    "query": "COPY \"orders\"(\"id\", \"user_id\", \"status\", \"total\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 603.633,
+    "mean_exec_ms": 603.6333,
+    "rows": 20000
+   },
+   {
+    "query": "COPY \"orders\"(\"id\", \"user_id\", \"status\", \"total\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 575.798,
+    "mean_exec_ms": 575.7977,
+    "rows": 20000
+   },
+   {
+    "query": "COPY \"orders\"(\"id\", \"user_id\", \"status\", \"total\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 557.807,
+    "mean_exec_ms": 557.8069,
+    "rows": 20000
+   },
+   {
+    "query": "COPY \"orders\"(\"id\", \"user_id\", \"status\", \"total\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 534.578,
+    "mean_exec_ms": 534.5784,
+    "rows": 20000
+   },
+   {
+    "query": "COPY \"orders\"(\"id\", \"user_id\", \"status\", \"total\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 460.959,
+    "mean_exec_ms": 460.9588,
+    "rows": 20000
+   },
+   {
+    "query": "COPY \"users\"(\"id\", \"email\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 279.012,
+    "mean_exec_ms": 279.0115,
+    "rows": 5000
+   },
+   {
+    "query": "COPY \"users\"(\"id\", \"email\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 181.129,
+    "mean_exec_ms": 181.1286,
+    "rows": 5000
+   },
+   {
+    "query": "COPY \"users\"(\"id\", \"email\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 84.437,
+    "mean_exec_ms": 84.4367,
+    "rows": 5000
+   },
+   {
+    "query": "INSERT INTO orders (user_id, status, total, created_at) VALUES ($1::INTEGER, $2::VARCHAR, $3::NUMERIC(12, 2), $4::TIMESTAMP WITH TIME ZONE) RETURNING orders.id",
+    "calls": 22,
+    "total_exec_ms": 82.265,
+    "mean_exec_ms": 3.7393,
+    "rows": 22
+   },
+   {
+    "query": "COPY \"users\"(\"id\", \"email\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 74.899,
+    "mean_exec_ms": 74.8986,
+    "rows": 5000
+   },
+   {
+    "query": "COPY \"users\"(\"id\", \"email\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 68.889,
+    "mean_exec_ms": 68.8893,
+    "rows": 5000
+   },
+   {
+    "query": "COPY \"products\"(\"id\", \"name\", \"description\", \"price\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 68.073,
+    "mean_exec_ms": 68.0731,
+    "rows": 2000
+   },
+   {
+    "query": "COPY \"products\"(\"id\", \"name\", \"description\", \"price\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 54.666,
+    "mean_exec_ms": 54.666,
+    "rows": 2000
+   },
+   {
+    "query": "COPY \"users\"(\"id\", \"email\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 52.64,
+    "mean_exec_ms": 52.6396,
+    "rows": 5000
+   },
+   {
+    "query": "INSERT INTO order_items (order_id, product_id, quantity, unit_price) SELECT p0::INTEGER, p1::INTEGER, p2::INTEGER, p3::NUMERIC(10, 2) FROM (VALUES ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::NUMERIC(10, 2), $9), ($5::INT",
+    "calls": 31,
+    "total_exec_ms": 52.545,
+    "mean_exec_ms": 1.695,
+    "rows": 62
+   },
+   {
+    "query": "COPY \"users\"(\"id\", \"email\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 51.713,
+    "mean_exec_ms": 51.7128,
+    "rows": 5000
+   },
+   {
+    "query": "COPY \"products\"(\"id\", \"name\", \"description\", \"price\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 45.75,
+    "mean_exec_ms": 45.7496,
+    "rows": 2000
+   },
+   {
+    "query": "INSERT INTO order_items (order_id, product_id, quantity, unit_price) SELECT p0::INTEGER, p1::INTEGER, p2::INTEGER, p3::NUMERIC(10, 2) FROM (VALUES ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::NUMERIC(10, 2), $9), ($5::INT",
+    "calls": 22,
+    "total_exec_ms": 44.925,
+    "mean_exec_ms": 2.042,
+    "rows": 44
+   },
+   {
+    "query": "COPY \"products\"(\"id\", \"name\", \"description\", \"price\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 44.583,
+    "mean_exec_ms": 44.5834,
+    "rows": 2000
+   },
+   {
+    "query": "COPY \"users\"(\"id\", \"email\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 42.617,
+    "mean_exec_ms": 42.6173,
+    "rows": 5000
+   },
+   {
+    "query": "COPY \"products\"(\"id\", \"name\", \"description\", \"price\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 38.65,
+    "mean_exec_ms": 38.6505,
+    "rows": 2000
+   },
+   {
+    "query": "SELECT count(*) AS count_1 FROM products WHERE products.status = $1::VARCHAR",
+    "calls": 130,
+    "total_exec_ms": 36.074,
+    "mean_exec_ms": 0.2775,
+    "rows": 130
+   },
+   {
+    "query": "COPY \"products\"(\"id\", \"name\", \"description\", \"price\", \"status\", \"created_at\") FROM STDIN (FORMAT binary)",
+    "calls": 1,
+    "total_exec_ms": 32.075,
+    "mean_exec_ms": 32.0747,
+    "rows": 2000
+   },
+   {
+    "query": "SELECT count(*) AS count_1 FROM products WHERE products.status = $1::VARCHAR",
+    "calls": 105,
+    "total_exec_ms": 27.151,
+    "mean_exec_ms": 0.2586,
+    "rows": 105
+   }
+  ]
+ },
+ "docker_stats": [
+  {
+   "name": "bench-postgres",
+   "cpu_percent": "816.26%",
+   "mem_usage": "393.1MiB / 7.816GiB",
+   "mem_percent": "4.91%"
+  },
+  {
+   "name": "bench-redis-l10",
+   "cpu_percent": "1.48%",
+   "mem_usage": "9.699MiB / 7.816GiB",
+   "mem_percent": "0.12%"
+  }
+ ]
+}

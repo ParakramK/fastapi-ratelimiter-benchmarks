@@ -7,7 +7,19 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 CANDIDATES = ("baseline", "redis_sdk", "slowapi", "limits_direct")
-MODES = ("off", "minimal", "ip", "user", "dual", "endpoint", "high")
+MODES = (
+    "off",
+    "minimal",
+    "ip",
+    "user",
+    "dual",
+    "ip_tenant",
+    "user_tenant",
+    "api_key",
+    "otp",
+    "endpoint",
+    "high",
+)
 
 
 @dataclass(frozen=True)

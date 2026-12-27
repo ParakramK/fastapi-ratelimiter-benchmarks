@@ -1,0 +1,2 @@
+E vus=50 identity=nat workload=mix rps=146.6 ok=10306 429=7285 other=0 (4xx=0 5xx=0 timeout=0)
+

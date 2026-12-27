@@ -301,6 +301,10 @@ def main() -> None:
     OUT_TEXT.append("")
     OUT_TEXT.extend(pg_section(runs))
     OUT_TEXT.append("")
+    section = ROOT / "validation-results" / "summary-section.md"
+    if section.exists():
+        OUT_TEXT.append(section.read_text().rstrip())
+        OUT_TEXT.append("")
     OUT.write_text("\n".join(OUT_TEXT) + "\n")
     fill_report(runs)
     print(f"wrote {OUT} from {len(runs)} runs")

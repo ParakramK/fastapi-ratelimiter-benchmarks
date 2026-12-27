@@ -1,0 +1,21 @@
+60 groups, 4 lanes, repeats=5, protocol=30/120/10s
+ lane 1: 15 groups
+ lane 2: 15 groups
+ lane 3: 15 groups
+ lane 4: 15 groups
+[lane 1 2026-12-27 10:39:42] task 1/15: Task(tag='core', candidate='baseline', mode='off', identity='default', workload='mix', vus=50, workers=1)
+[lane 2 2026-12-27 10:39:42] task 1/15: Task(tag='core', candidate='redis_sdk', mode='minimal', identity='default', workload='mix', vus=50, workers=1)
+[lane 3 2026-12-27 10:39:42] task 1/15: Task(tag='core', candidate='slowapi', mode='minimal', identity='default', workload='mix', vus=50, workers=1)
+[lane 4 2026-12-27 10:39:42] task 1/15: Task(tag='core', candidate='limits_direct', mode='minimal', identity='default', workload='mix', vus=50, workers=1)
+[lane 4 2026-12-27 11:26:01] task 2/15: Task(tag='core', candidate='redis_sdk', mode='user', identity='default', workload='mix', vus=50, workers=1)
+[lane 3 2026-12-27 11:26:01] task 2/15: Task(tag='core', candidate='limits_direct', mode='ip', identity='default', workload='mix', vus=50, workers=1)
+[lane 1 2026-12-27 11:26:01] task 2/15: Task(tag='core', candidate='redis_sdk', mode='ip', identity='default', workload='mix', vus=50, workers=1)
+[lane 2 2026-12-27 11:26:01] task 2/15: Task(tag='core', candidate='slowapi', mode='ip', identity='default', workload='mix', vus=50, workers=1)
+[lane 3 2026-12-27 11:39:48] task 3/15: Task(tag='core', candidate='redis_sdk', mode='dual', identity='default', workload='mix', vus=50, workers=1)
+[lane 1 2026-12-27 11:39:48] task 3/15: Task(tag='core', candidate='slowapi', mode='user', identity='default', workload='mix', vus=50, workers=1)
+[lane 2 2026-12-27 11:39:48] task 3/15: Task(tag='core', candidate='limits_direct', mode='user', identity='default', workload='mix', vus=50, workers=1)
+[lane 4 2026-12-27 11:39:48] task 3/15: Task(tag='core', candidate='slowapi', mode='dual', identity='default', workload='mix', vus=50, workers=1)
+[lane 3 2026-12-27 11:50:34] task 4/15: Task(tag='core', candidate='slowapi', mode='ip_tenant', identity='default', workload='mix', vus=50, workers=1)
+[lane 4 2026-12-27 11:50:34] task 4/15: Task(tag='core', candidate='limits_direct', mode='ip_tenant', identity='default', workload='mix', vus=50, workers=1)
+[lane 2 2026-12-27 11:50:34] task 4/15: Task(tag='core', candidate='redis_sdk', mode='ip_tenant', identity='default', workload='mix', vus=50, workers=1)
+[lane 1 2026-12-27 11:50:34] task 4/15: Task(tag='core', candidate='limits_direct', mode='dual', identity='default', workload='mix', vus=50, workers=1)

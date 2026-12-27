@@ -1,0 +1,24 @@
+[lane 12 2026-12-27 12:27:59] task 1/6: Task(tag='core', candidate='slowapi', mode='minimal', identity='default', workload='mix', vus=50, workers=1) repeat=2
+[1/5] slowapi-minimal-v50-w1-r2 ...
+    ok=1852 429=0 err=200 rps_ok=15.4 rps_429=0.0 rps_total=17.1 p95_ok=6028.8ms p95_429=0.0ms iters=2616 wall=220.6s exit=0
+task exit=0
+[lane 12 2026-12-27 12:31:40] task 2/6: Task(tag='core', candidate='limits_direct', mode='dual', identity='default', workload='mix', vus=50, workers=1) repeat=2
+[1/5] limits_direct-dual-v50-w1-r2 ...
+    ok=11065 429=0 err=0 rps_ok=92.2 rps_429=0.0 rps_total=92.2 p95_ok=1340.0ms p95_429=0.0ms iters=15446 wall=172.6s exit=0
+task exit=0
+[lane 12 2026-12-27 12:34:33] task 3/6: Task(tag='core', candidate='redis_sdk', mode='otp', identity='otp', workload='otp', vus=50, workers=1) repeat=2
+[1/5] redis_sdk-otp-v50-w1-otp-otp-r2 ...
+    ok=2000 429=36752 err=0 rps_ok=16.7 rps_429=306.3 rps_total=322.9 p95_ok=732.0ms p95_429=643.2ms iters=53808 wall=181.7s exit=0
+task exit=0
+[lane 12 2026-12-27 12:37:35] task 4/6: Task(tag='identity', candidate='slowapi', mode='dual', identity='rotating_ip', workload='mix', vus=50, workers=1) repeat=2
+[1/5] slowapi-dual-v50-w1-rotating_ip-r2 ...
+    ok=2541 429=0 err=14 rps_ok=21.2 rps_429=0.0 rps_total=21.3 p95_ok=4269.7ms p95_429=0.0ms iters=3412 wall=178.9s exit=0
+task exit=0
+[lane 12 2026-12-27 12:40:34] task 5/6: Task(tag='vus', candidate='limits_direct', mode='ip', identity='default', workload='mix', vus=10, workers=1) repeat=2
+[1/5] limits_direct-ip-v10-w1-r2 ...
+    ok=12945 429=0 err=0 rps_ok=107.9 rps_429=0.0 rps_total=107.9 p95_ok=422.5ms p95_429=0.0ms iters=17325 wall=175.9s exit=0
+task exit=0
+[lane 12 2026-12-27 12:43:31] task 6/6: Task(tag='workers', candidate='baseline', mode='off', identity='default', workload='mix', vus=50, workers=2) repeat=2
+[1/5] baseline-off-v50-w2-r2 ...
+    ok=31382 429=0 err=1164 rps_ok=261.5 rps_429=0.0 rps_total=271.2 p95_ok=609.9ms p95_429=0.0ms iters=45752 wall=174.6s exit=0
+task exit=0

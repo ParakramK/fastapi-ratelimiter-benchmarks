@@ -1,0 +1,13 @@
+C vus=20 identity=default workload=mix rps=182.8 ok=21934 429=0 other=0 (4xx=0 5xx=0 timeout=0)
+
+time="2026-12-27T12:41:01+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:59809/orders\": read tcp 127.0.0.1:59907->127.0.0.1:59809: read: connection reset by peer"
+time="2026-12-27T12:41:01+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:59809/orders\": read tcp 127.0.0.1:59905->127.0.0.1:59809: read: connection reset by peer"
+time="2026-12-27T12:41:01+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:59809/orders\": read tcp 127.0.0.1:59980->127.0.0.1:59809: read: connection reset by peer"
+time="2026-12-27T12:41:24+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:59809/orders\": read tcp 127.0.0.1:60739->127.0.0.1:59809: read: connection reset by peer"
+time="2026-12-27T12:41:24+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:59809/orders\": read tcp 127.0.0.1:60371->127.0.0.1:59809: read: connection reset by peer"
+time="2026-12-27T12:41:24+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:59809/orders\": read tcp 127.0.0.1:60820->127.0.0.1:59809: read: connection reset by peer"
+time="2026-12-27T12:41:24+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:59809/orders\": read tcp 127.0.0.1:60835->127.0.0.1:59809: read: connection reset by peer"
+time="2026-12-27T12:41:28+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:59809/orders\": read tcp 127.0.0.1:60641->127.0.0.1:59809: read: connection reset by peer"
+time="2026-12-27T12:41:29+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:59809/orders\": read tcp 127.0.0.1:61799->127.0.0.1:59809: read: connection reset by peer"
+time="2026-12-27T12:41:29+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:59809/orders\": read tcp 127.0.0.1:61844->127.0.0.1:59809: read: connection reset by peer"
+time="2026-12-27T12:41:30+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:59809/orders\": read tcp 127.0.0.1:61867->127.0.0.1:59809: read: connection reset by peer"

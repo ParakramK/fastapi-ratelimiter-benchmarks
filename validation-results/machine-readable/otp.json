@@ -1,0 +1,116 @@
+[
+ {
+  "tag": "core",
+  "candidate": "redis_sdk",
+  "mode": "otp",
+  "identity": "otp",
+  "workload": "otp",
+  "vus": 50,
+  "workers": 1,
+  "n": 2,
+  "provider_calls_full_run": {
+   "n": 2,
+   "mean": 3000.0,
+   "median": 3000.0,
+   "stdev": 0.0,
+   "min": 3000.0,
+   "max": 3000.0,
+   "cv_pct": 0.0
+  },
+  "provider_calls_in_measure": {
+   "n": 2,
+   "mean": 2000.0,
+   "median": 2000.0,
+   "stdev": 0.0,
+   "min": 2000.0,
+   "max": 2000.0,
+   "cv_pct": 0.0
+  },
+  "prevented_in_measure": {
+   "n": 2,
+   "mean": 37639.5,
+   "median": 37639.5,
+   "stdev": 1255.1145,
+   "min": 36752.0,
+   "max": 38527.0,
+   "cv_pct": 3.33
+  },
+  "provider_calls_match_run_ok_all": true
+ },
+ {
+  "tag": "core",
+  "candidate": "slowapi",
+  "mode": "otp",
+  "identity": "otp",
+  "workload": "otp",
+  "vus": 50,
+  "workers": 1,
+  "n": 5,
+  "provider_calls_full_run": {
+   "n": 5,
+   "mean": 1790.4,
+   "median": 1695.0,
+   "stdev": 357.9075,
+   "min": 1513.0,
+   "max": 2415.0,
+   "cv_pct": 19.99
+  },
+  "provider_calls_in_measure": {
+   "n": 5,
+   "mean": 1186.8,
+   "median": 963.0,
+   "stdev": 462.4286,
+   "min": 877.0,
+   "max": 1997.0,
+   "cv_pct": 38.96
+  },
+  "prevented_in_measure": {
+   "n": 5,
+   "mean": 58.6,
+   "median": 29.0,
+   "stdev": 65.3552,
+   "min": 22.0,
+   "max": 175.0,
+   "cv_pct": 111.53
+  },
+  "provider_calls_match_run_ok_all": false
+ },
+ {
+  "tag": "core",
+  "candidate": "limits_direct",
+  "mode": "otp",
+  "identity": "otp",
+  "workload": "otp",
+  "vus": 50,
+  "workers": 1,
+  "n": 3,
+  "provider_calls_full_run": {
+   "n": 3,
+   "mean": 2998.6667,
+   "median": 2999.0,
+   "stdev": 0.5774,
+   "min": 2998.0,
+   "max": 2999.0,
+   "cv_pct": 0.02
+  },
+  "provider_calls_in_measure": {
+   "n": 3,
+   "mean": 1998.6667,
+   "median": 1999.0,
+   "stdev": 0.5774,
+   "min": 1998.0,
+   "max": 1999.0,
+   "cv_pct": 0.03
+  },
+  "prevented_in_measure": {
+   "n": 3,
+   "mean": 43347.3333,
+   "median": 43472.0,
+   "stdev": 4222.3805,
+   "min": 39064.0,
+   "max": 47506.0,
+   "cv_pct": 9.74
+  },
+  "provider_calls_match_run_ok_all": true
+ }
+]

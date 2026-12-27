@@ -1,0 +1,69 @@
+{
+  "scenario": "E",
+  "identity": "default",
+  "workload": "mix",
+  "vus": 50,
+  "warmup_s": 30,
+  "measure_s": 120,
+  "cooldown_s": 10,
+  "measured_requests": 23674,
+  "ok": 20785,
+  "limited_429": 2889,
+  "other": 0,
+  "other_4xx": 0,
+  "other_5xx": 0,
+  "timeouts": 0,
+  "error": 0,
+  "rps_total": 197.28333333333333,
+  "rps_ok": 173.20833333333334,
+  "rps_429": 24.075,
+  "rps_error": 0,
+  "rps_4xx_other": 0,
+  "rps_5xx": 0,
+  "lat_ok_ms": {
+    "count": 20785,
+    "avg": 280.3588842434441,
+    "min": 5.296,
+    "med": 221.513,
+    "max": 3504.262,
+    "p90": 535.4706,
+    "p95": 695.3455999999999,
+    "p99": 1032.04928
+  },
+  "lat_429_ms": {
+    "count": 2889,
+    "avg": 59.55149532710269,
+    "min": 1.69,
+    "med": 28.843,
+    "max": 1612.196,
+    "p90": 204.55440000000002,
+    "p95": 222.4836,
+    "p99": 484.4816399999965
+  },
+  "lat_other_ms": {
+    "count": 0
+  },
+  "lat_4xx_ms": {
+    "count": 0
+  },
+  "lat_error_ms": {
+    "count": 0
+  },
+  "endpoints": {
+    "products": 8312,
+    "users_me": 4693,
+    "orders_get": 4669,
+    "orders_post": 2374,
+    "dashboard": 3626,
+    "otp": 0
+  },
+  "iterations": 30482,
+  "run_total": 30482,
+  "run_ok": 27593,
+  "run_429": 2889,
+  "run_other": 0,
+  "run_4xx": 0,
+  "run_5xx": 0,
+  "run_timeouts": 0,
+  "test_run_duration_ms": 160388.245
+}

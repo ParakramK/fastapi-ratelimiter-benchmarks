@@ -1,0 +1,24 @@
+[lane 16 2026-12-27 12:28:00] task 1/6: Task(tag='core', candidate='limits_direct', mode='minimal', identity='default', workload='mix', vus=50, workers=1) repeat=1
+[1/5] limits_direct-minimal-v50-w1-r1 ...
+    ok=1573 429=0 err=2013 rps_ok=13.1 rps_429=0.0 rps_total=29.9 p95_ok=8819.7ms p95_429=0.0ms iters=5207 wall=223.9s exit=0
+task exit=0
+[lane 16 2026-12-27 12:31:44] task 2/6: Task(tag='core', candidate='redis_sdk', mode='ip_tenant', identity='default', workload='mix', vus=50, workers=1) repeat=1
+[1/5] redis_sdk-ip_tenant-v50-w1-r1 ...
+    ok=519 429=68869 err=332 rps_ok=4.3 rps_429=573.9 rps_total=581.0 p95_ok=2234.4ms p95_429=352.6ms iters=95789 wall=179.4s exit=0
+task exit=0
+[lane 16 2026-12-27 12:34:44] task 3/6: Task(tag='core', candidate='slowapi', mode='otp', identity='otp', workload='otp', vus=50, workers=1) repeat=1
+[1/5] slowapi-otp-v50-w1-otp-otp-r1 ...
+    ok=963 429=0 err=22 rps_ok=8.0 rps_429=0.0 rps_total=8.2 p95_ok=9203.3ms p95_429=0.0ms iters=1619 wall=176.6s exit=0
+task exit=0
+[lane 16 2026-12-27 12:37:41] task 4/6: Task(tag='identity', candidate='limits_direct', mode='dual', identity='rotating_ip', workload='mix', vus=50, workers=1) repeat=1
+[1/5] limits_direct-dual-v50-w1-rotating_ip-r1 ...
+    ok=6942 429=17090 err=2365 rps_ok=57.9 rps_429=142.4 rps_total=220.0 p95_ok=1321.7ms p95_429=298.3ms iters=31560 wall=178.3s exit=0
+task exit=0
+[lane 16 2026-12-27 12:40:39] task 5/6: Task(tag='vus', candidate='redis_sdk', mode='ip', identity='default', workload='mix', vus=20, workers=1) repeat=1
+[1/5] redis_sdk-ip-v20-w1-r1 ...
+    ok=22176 429=0 err=120 rps_ok=184.8 rps_429=0.0 rps_total=185.8 p95_ok=434.1ms p95_429=0.0ms iters=29125 wall=178.1s exit=0
+task exit=0
+[lane 16 2026-12-27 12:43:38] task 6/6: Task(tag='workers', candidate='redis_sdk', mode='ip', identity='default', workload='mix', vus=50, workers=2) repeat=1
+[1/5] redis_sdk-ip-v50-w2-r1 ...
+    ok=21622 429=2139 err=4834 rps_ok=180.2 rps_429=17.8 rps_total=238.3 p95_ok=695.5ms p95_429=206.2ms iters=40140 wall=176.6s exit=0
+task exit=0

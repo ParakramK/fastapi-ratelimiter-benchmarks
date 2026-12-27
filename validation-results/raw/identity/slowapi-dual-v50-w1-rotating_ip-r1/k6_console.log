@@ -1,0 +1,10 @@
+E vus=50 identity=rotating_ip workload=mix rps=11.3 ok=1246 429=0 other=113 (4xx=0 5xx=106 timeout=7)
+
+time="2026-12-27T12:33:19+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61446/orders\": read tcp 127.0.0.1:61617->127.0.0.1:61446: read: connection reset by peer"
+time="2026-12-27T12:33:27+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61446/orders\": read tcp 127.0.0.1:61636->127.0.0.1:61446: read: connection reset by peer"
+time="2026-12-27T12:33:42+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61446/orders\": read tcp 127.0.0.1:51599->127.0.0.1:61446: read: connection reset by peer"
+time="2026-12-27T12:33:53+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61446/orders\": read tcp 127.0.0.1:53263->127.0.0.1:61446: read: connection reset by peer"
+time="2026-12-27T12:33:55+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61446/orders\": read tcp 127.0.0.1:53914->127.0.0.1:61446: read: connection reset by peer"
+time="2026-12-27T12:34:03+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61446/orders\": read tcp 127.0.0.1:52673->127.0.0.1:61446: read: connection reset by peer"
+time="2026-12-27T12:34:03+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61446/orders\": read tcp 127.0.0.1:55585->127.0.0.1:61446: read: connection reset by peer"
+time="2026-12-27T12:34:21+05:45" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:61446/orders\": read tcp 127.0.0.1:55086->127.0.0.1:61446: read: connection reset by peer"

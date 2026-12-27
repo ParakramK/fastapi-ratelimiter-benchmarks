@@ -1,0 +1,87 @@
+[lane 8 2026-12-27 11:50:43] task 1/5: Task(tag='core', candidate='redis_sdk', mode='user', identity='default', workload='mix', vus=50, workers=1)
+[1/5] redis_sdk-user-v50-w1-r1 exists, skipped
+[2/5] redis_sdk-user-v50-w1-r2 exists, skipped
+[3/5] redis_sdk-user-v50-w1-r3 exists, skipped
+[4/5] redis_sdk-user-v50-w1-r4 exists, skipped
+[5/5] redis_sdk-user-v50-w1-r5 exists, skipped
+task exit=0
+[lane 8 2026-12-27 11:50:43] task 2/5: Task(tag='core', candidate='redis_sdk', mode='api_key', identity='default', workload='mix', vus=50, workers=1)
+[1/5] redis_sdk-api_key-v50-w1-r1 ...
+    ok=1002 429=148555 err=0 rps_ok=8.3 rps_429=1238.0 rps_total=1246.3 p95_ok=975.7ms p95_429=213.1ms iters=201994 wall=167.7s exit=0
+[2/5] redis_sdk-api_key-v50-w1-r2 ...
+    ok=1003 429=146038 err=0 rps_ok=8.4 rps_429=1217.0 rps_total=1225.3 p95_ok=809.2ms p95_429=214.0ms iters=190468 wall=168.0s exit=0
+[3/5] redis_sdk-api_key-v50-w1-r3 ...
+    ok=1005 429=126364 err=0 rps_ok=8.4 rps_429=1053.0 rps_total=1061.4 p95_ok=884.4ms p95_429=217.0ms iters=172778 wall=167.5s exit=0
+[4/5] redis_sdk-api_key-v50-w1-r4 ...
+    ok=1001 429=135166 err=0 rps_ok=8.3 rps_429=1126.4 rps_total=1134.7 p95_ok=828.4ms p95_429=213.2ms iters=183048 wall=167.2s exit=0
+[5/5] redis_sdk-api_key-v50-w1-r5 ...
+    ok=1003 429=130700 err=0 rps_ok=8.4 rps_429=1089.2 rps_total=1097.5 p95_ok=838.5ms p95_429=212.0ms iters=166058 wall=169.3s exit=0
+task exit=0
+[lane 8 2026-12-27 12:04:43] task 3/5: Task(tag='identity', candidate='redis_sdk', mode='dual', identity='rotating_ip', workload='mix', vus=50, workers=1)
+[1/5] redis_sdk-dual-v50-w1-rotating_ip-r1 ...
+task exit=-15
+ERROR lane 8 task failed: Task(tag='identity', candidate='redis_sdk', mode='dual', identity='rotating_ip', workload='mix', vus=50, workers=1)
+[lane 8 2026-12-27 12:04:49] task 4/5: Task(tag='vus', candidate='redis_sdk', mode='ip', identity='default', workload='mix', vus=20, workers=1)
+[1/5] redis_sdk-ip-v20-w1-r1 ...
+    ERROR RuntimeError: seed failed: 
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/seed.py", line 116, in <module>
+    asyncio.run(main())
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/seed.py", line 88, in main
+    await conn.execute(
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connection.py", line 377, in execute
+    result = await self._protocol.query(query, timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 341, in query
+asyncpg.exceptions.DeadlockDetectedError: deadlock detected
+DETAIL:  Process 27209 waits for AccessExclusiveLock on relation 24149 of database 23368; blocked by process 27148.
+Process 27148 waits for AccessShareLock on relation 24186 of database 23368; blocked by process 27209.
+HINT:  See server log for query details.
+
+Traceback (most recent call last):
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/run_benchmarks.py", line 448, in <module>
+    main()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/run_benchmarks.py", line 408, in main
+    result = one_run(cfg, run_dir)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/run_benchmarks.py", line 235, in one_run
+    seed_db()
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/run_benchmarks.py", line 63, in seed_db
+    raise RuntimeError(f"seed failed: {proc.stdout}\n{proc.stderr}")
+RuntimeError: seed failed: 
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/seed.py", line 116, in <module>
+    asyncio.run(main())
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/parakram/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/scripts/seed.py", line 88, in main
+    await conn.execute(
+  File "/Users/parakram/Documents/rate-limiter-benchmarks/.venv/lib/python3.12/site-packages/asyncpg/connection.py", line 377, in execute
+    result = await self._protocol.query(query, timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 341, in query
+asyncpg.exceptions.DeadlockDetectedError: deadlock detected
+DETAIL:  Process 27209 waits for AccessExclusiveLock on relation 24149 of database 23368; blocked by process 27148.
+Process 27148 waits for AccessShareLock on relation 24186 of database 23368; blocked by process 27209.
+HINT:  See server log for query details.
+

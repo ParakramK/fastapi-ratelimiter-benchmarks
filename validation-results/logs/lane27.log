@@ -1,0 +1,24 @@
+[lane 27 2026-12-27 12:28:02] task 1/6: Task(tag='core', candidate='slowapi', mode='ip', identity='default', workload='mix', vus=50, workers=1) repeat=2
+[1/5] slowapi-ip-v50-w1-r2 ...
+    ok=295 429=0 err=1440 rps_ok=2.5 rps_429=0.0 rps_total=14.5 p95_ok=7181.4ms p95_429=0.0ms iters=2474 wall=220.7s exit=0
+task exit=0
+[lane 27 2026-12-27 12:31:43] task 2/6: Task(tag='core', candidate='limits_direct', mode='ip_tenant', identity='default', workload='mix', vus=50, workers=1) repeat=2
+[1/5] limits_direct-ip_tenant-v50-w1-r2 ...
+    ok=509 429=69534 err=347 rps_ok=4.2 rps_429=579.5 rps_total=586.6 p95_ok=2275.4ms p95_429=357.4ms iters=98323 wall=179.4s exit=0
+task exit=0
+[lane 27 2026-12-27 12:34:43] task 3/6: Task(tag='identity', candidate='redis_sdk', mode='dual', identity='nat', workload='mix', vus=50, workers=1) repeat=2
+[1/5] redis_sdk-dual-v50-w1-nat-r2 ...
+    ok=10918 429=2672 err=0 rps_ok=91.0 rps_429=22.3 rps_total=113.2 p95_ok=1390.8ms p95_429=206.8ms iters=18114 wall=176.6s exit=0
+task exit=0
+[lane 27 2026-12-27 12:37:40] task 4/6: Task(tag='identity', candidate='slowapi', mode='dual', identity='anonymous', workload='mix', vus=50, workers=1) repeat=2
+[1/5] slowapi-dual-v50-w1-anonymous-r2 ...
+    ok=2055 429=0 err=299 rps_ok=17.1 rps_429=0.0 rps_total=54.8 p95_ok=4439.4ms p95_429=0.0ms iters=8984 wall=182.3s exit=0
+task exit=0
+[lane 27 2026-12-27 12:40:42] task 5/6: Task(tag='vus', candidate='limits_direct', mode='ip', identity='default', workload='mix', vus=20, workers=1) repeat=2
+[1/5] limits_direct-ip-v20-w1-r2 ...
+    ok=22639 429=0 err=41 rps_ok=188.7 rps_429=0.0 rps_total=189.0 p95_ok=435.0ms p95_429=0.0ms iters=29598 wall=175.0s exit=0
+task exit=0
+[lane 27 2026-12-27 12:43:38] task 6/6: Task(tag='workers', candidate='limits_direct', mode='ip', identity='default', workload='mix', vus=50, workers=2) repeat=2
+[1/5] limits_direct-ip-v50-w2-r2 ...
+    ok=27191 429=176 err=1010 rps_ok=226.6 rps_429=1.5 rps_total=236.5 p95_ok=669.3ms p95_429=216.0ms iters=39637 wall=176.7s exit=0
+task exit=0

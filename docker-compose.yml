@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:18.7-trixie
+    image: postgres:alpine
     container_name: bench-postgres
     command:
       - postgres
@@ -28,7 +28,7 @@ services:
     restart: unless-stopped
 
   redis:
-    image: redis:8.12.2-trixie
+    image: redis:7-alpine
     container_name: bench-redis
     command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
     ports:

@@ -1,0 +1,24 @@
+[lane 39 2026-12-27 12:28:05] task 1/6: Task(tag='core', candidate='redis_sdk', mode='user', identity='default', workload='mix', vus=50, workers=1) repeat=4
+[1/5] redis_sdk-user-v50-w1-r4 ...
+    ok=675 429=0 err=2471 rps_ok=5.6 rps_429=0.0 rps_total=26.2 p95_ok=24309.8ms p95_429=0.0ms iters=4312 wall=218.2s exit=0
+task exit=0
+[lane 39 2026-12-27 12:31:43] task 2/6: Task(tag='core', candidate='slowapi', mode='user_tenant', identity='default', workload='mix', vus=50, workers=1) repeat=4
+[1/5] slowapi-user_tenant-v50-w1-r4 ...
+    ok=553 429=1241 err=225 rps_ok=4.6 rps_429=10.3 rps_total=16.8 p95_ok=9249.7ms p95_429=5134.8ms iters=3220 wall=183.5s exit=0
+task exit=0
+[lane 39 2026-12-27 12:34:47] task 3/6: Task(tag='identity', candidate='limits_direct', mode='dual', identity='nat', workload='mix', vus=50, workers=1) repeat=4
+[1/5] limits_direct-dual-v50-w1-nat-r4 ...
+    ok=10507 429=37 err=0 rps_ok=87.6 rps_429=0.3 rps_total=87.9 p95_ok=1446.8ms p95_429=209.2ms iters=15166 wall=174.5s exit=0
+task exit=0
+[lane 39 2026-12-27 12:37:42] task 4/6: Task(tag='vus', candidate='redis_sdk', mode='ip', identity='default', workload='mix', vus=1, workers=1) repeat=4
+[1/5] redis_sdk-ip-v1-w1-r4 ...
+    ok=862 429=0 err=0 rps_ok=7.2 rps_429=0.0 rps_total=7.2 p95_ok=624.5ms p95_429=0.0ms iters=1114 wall=176.1s exit=0
+task exit=0
+[lane 39 2026-12-27 12:40:38] task 5/6: Task(tag='vus', candidate='slowapi', mode='ip', identity='default', workload='mix', vus=100, workers=1) repeat=4
+[1/5] slowapi-ip-v100-w1-r4 ...
+    ok=7191 429=0 err=29 rps_ok=59.9 rps_429=0.0 rps_total=60.2 p95_ok=3140.9ms p95_429=0.0ms iters=9440 wall=175.3s exit=0
+task exit=0
+[lane 39 2026-12-27 12:43:34] task 6/6: Task(tag='workers', candidate='redis_sdk', mode='ip', identity='default', workload='mix', vus=50, workers=4) repeat=4
+[1/5] redis_sdk-ip-v50-w4-r4 ...
+    ok=27112 429=82544 err=1656 rps_ok=225.9 rps_429=687.9 rps_total=927.6 p95_ok=515.3ms p95_429=204.0ms iters=126963 wall=177.3s exit=0
+task exit=0

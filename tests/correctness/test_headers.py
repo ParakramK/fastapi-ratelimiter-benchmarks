@@ -24,7 +24,7 @@ def test_429_response_and_headers(cand):
         if cand == "redis_sdk":
             # SDK emits RateLimit headers + Retry-After by default
             assert r.headers.get("retry-after", "").isdigit()
-            assert int(r.headers["retry-after"]) >= 1
+            assert 1 <= int(r.headers["retry-after"]) <= 60
             assert r.headers["x-ratelimit-limit"] == "100"
             assert r.headers["x-ratelimit-remaining"] == "0"
         else:

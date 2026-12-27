@@ -1,0 +1,381 @@
+{
+ "config": {
+  "tag": "vus",
+  "candidate": "redis_sdk",
+  "scenario": "C",
+  "mode": "ip",
+  "identity": "default",
+  "workload": "mix",
+  "fail_mode": "open",
+  "vus": 100,
+  "workers": 1,
+  "repeat": 3,
+  "warmup": 30,
+  "measure": 120,
+  "cooldown": 10
+ },
+ "run_dir": "validation-results/raw/vus/redis_sdk-ip-v100-w1-r3",
+ "timestamp_utc": "2026-12-27T06:59:09.662524+00:00",
+ "k6_exit_code": 0,
+ "k6_elapsed_s": 161.63,
+ "k6_stderr_tail": "27.0.0.1:60222/orders\\\": read tcp 127.0.0.1:61480->127.0.0.1:60222: read: connection reset by peer\"\ntime=\"2026-12-27T12:41:29+05:45\" level=warning msg=\"Request Failed\" error=\"Post \\\"http://127.0.0.1:60222/orders\\\": read tcp 127.0.0.1:61455->127.0.0.1:60222: read: connection reset by peer\"\ntime=\"2026-12-27T12:41:29+05:45\" level=warning msg=\"Request Failed\" error=\"Post \\\"http://127.0.0.1:60222/orders\\\": read tcp 127.0.0.1:61638->127.0.0.1:60222: read: connection reset by peer\"\ntime=\"2026-12-27T12:41:29+05:45\" level=warning msg=\"Request Failed\" error=\"Post \\\"http://127.0.0.1:60222/orders\\\": read tcp 127.0.0.1:61484->127.0.0.1:60222: read: connection reset by peer\"\ntime=\"2026-12-27T12:41:29+05:45\" level=warning msg=\"Request Failed\" error=\"Post \\\"http://127.0.0.1:60222/orders\\\": read tcp 127.0.0.1:61700->127.0.0.1:60222: read: connection reset by peer\"\ntime=\"2026-12-27T12:41:30+05:45\" level=warning msg=\"Request Failed\" error=\"Post \\\"http://127.0.0.1:60222/orders\\\": read tcp 127.0.0.1:61709->127.0.0.1:60222: read: connection reset by peer\"\ntime=\"2026-12-27T12:41:30+05:45\" level=warning msg=\"Request Failed\" error=\"Post \\\"http://127.0.0.1:60222/orders\\\": read tcp 127.0.0.1:61748->127.0.0.1:60222: read: connection reset by peer\"\ntime=\"2026-12-27T12:41:30+05:45\" level=warning msg=\"Request Failed\" error=\"Post \\\"http://127.0.0.1:60222/orders\\\": read tcp 127.0.0.1:61749->127.0.0.1:60222: read: connection reset by peer\"\ntime=\"2026-12-27T12:41:30+05:45\" level=warning msg=\"Request Failed\" error=\"Post \\\"http://127.0.0.1:60222/orders\\\": read tcp 127.0.0.1:61880->127.0.0.1:60222: read: connection reset by peer\"\ntime=\"2026-12-27T12:41:30+05:45\" level=warning msg=\"Request Failed\" error=\"Post \\\"http://127.0.0.1:60222/orders\\\": read tcp 127.0.0.1:61770->127.0.0.1:60222: read: connection reset by peer\"\ntime=\"2026-12-27T12:41:31+05:45\" level=warning msg=\"Request Failed\" error=\"Post \\\"http://127.0.0.1:60222/orders\\\": read tcp 127.0.0.1:61298->127.0.0.1:60222: read: connection reset by peer\"\n",
+ "summary": {
+  "scenario": "C",
+  "identity": "default",
+  "workload": "mix",
+  "vus": 100,
+  "warmup_s": 30,
+  "measure_s": 120,
+  "cooldown_s": 10,
+  "measured_requests": 24561,
+  "ok": 24561,
+  "limited_429": 0,
+  "other": 0,
+  "other_4xx": 0,
+  "other_5xx": 0,
+  "timeouts": 0,
+  "error": 0,
+  "rps_total": 204.675,
+  "rps_ok": 204.675,
+  "rps_429": 0,
+  "rps_error": 0,
+  "rps_4xx_other": 0,
+  "rps_5xx": 0,
+  "lat_ok_ms": {
+   "count": 24561,
+   "avg": 487.6937716705365,
+   "min": 6.416,
+   "med": 433.444,
+   "max": 4595.352,
+   "p90": 886.897,
+   "p95": 1085.479,
+   "p99": 1593.5833999999998
+  },
+  "lat_429_ms": {
+   "count": 0
+  },
+  "lat_other_ms": {
+   "count": 0
+  },
+  "lat_4xx_ms": {
+   "count": 0
+  },
+  "lat_error_ms": {
+   "count": 0
+  },
+  "endpoints": {
+   "products": 8669,
+   "users_me": 4962,
+   "orders_get": 4786,
+   "orders_post": 2452,
+   "dashboard": 3692,
+   "otp": 0
+  },
+  "iterations": 32043,
+  "run_total": 32043,
+  "run_ok": 31811,
+  "run_429": 0,
+  "run_other": 232,
+  "run_4xx": 0,
+  "run_5xx": 212,
+  "run_timeouts": 20,
+  "test_run_duration_ms": 161081.593
+ },
+ "monitor": {
+  "samples": 159,
+  "procs": 1,
+  "cpu_percent_mean": 48.9,
+  "cpu_percent_max": 77.5,
+  "rss_mb_mean": 100.3,
+  "rss_mb_max": 101.4,
+  "measure_samples": 119,
+  "cpu_percent_mean_measure": 49.7,
+  "cpu_percent_max_measure": 77.5,
+  "rss_mb_mean_measure": 100.9,
+  "rss_mb_max_measure": 101.4
+ },
+ "workers_metrics": [
+  {
+   "pid": 50395,
+   "loop_lag_ms": {
+    "samples": 2868,
+    "mean": 7.908,
+    "p95": 39.897,
+    "p99": 96.164,
+    "max": 207.165
+   },
+   "db_pool": {
+    "pool_size": 10,
+    "max_checkedout": 20,
+    "max_overflow": 10
+   },
+   "redis_pool": {
+    "max_connections": 300,
+    "max_in_use": 24,
+    "peak_connections": 26,
+    "utilization": 0.08,
+    "peak_utilization": 0.0867
+   },
+   "otp_provider_calls": 0
+  }
+ ],
+ "otp_provider_calls_total": 0,
+ "redis_config": {
+  "redis_version": "7.4.12",
+  "config": {
+   "maxclients": "1000",
+   "tcp-keepalive": "300",
+   "appendonly": "yes",
+   "slowlog-log-slower-than": "1000",
+   "maxmemory": "536870912",
+   "appendfsync": "everysec",
+   "timeout": "0",
+   "latency-tracking": "yes",
+   "save": "3600 1 300 100 60 10000",
+   "maxmemory-policy": "noeviction"
+  },
+  "maxclients": 1000
+ },
+ "redis_before": {
+  "used_memory_bytes": 741664,
+  "used_memory_human": "724.28K"
+ },
+ "redis_after": {
+  "used_memory_bytes": 1103320,
+  "used_memory_peak_bytes": 2861168,
+  "connected_clients": 11,
+  "blocked_clients": 0,
+  "total_commands_processed": 128342,
+  "keyspace_hits": 63901,
+  "keyspace_misses": 151,
+  "rejected_connections": 0,
+  "evicted_keys": 0,
+  "slowlog_len": 528,
+  "commands": {
+   "evalsha": {
+    "calls": 32026,
+    "usec": 1026881,
+    "usec_per_call": 32.06
+   },
+   "incrby": {
+    "calls": 32026,
+    "usec": 38583,
+    "usec_per_call": 1.2
+   },
+   "expire": {
+    "calls": 151,
+    "usec": 474,
+    "usec_per_call": 3.14
+   },
+   "get": {
+    "calls": 32026,
+    "usec": 104852,
+    "usec_per_call": 3.27
+   },
+   "pttl": {
+    "calls": 32026,
+    "usec": 14302,
+    "usec_per_call": 0.45
+   }
+  }
+ },
+ "postgres": {
+  "db_size_bytes": 20436671,
+  "orders_count": 23177,
+  "connections": 1,
+  "pg_total_calls": 170251,
+  "pg_total_exec_ms": 14238.512,
+  "pg_mean_exec_ms": 0.0836,
+  "statements": [
+   {
+    "query": "ANALYZE",
+    "calls": 1,
+    "total_exec_ms": 3359.172,
+    "mean_exec_ms": 3359.1719,
+    "rows": 0
+   },
+   {
+    "query": "SELECT count(*) AS count_1 FROM products WHERE products.status = $1::VARCHAR",
+    "calls": 2507,
+    "total_exec_ms": 765.856,
+    "mean_exec_ms": 0.3055,
+    "rows": 2507
+   },
+   {
+    "query": "SELECT count(*) AS count_1 FROM products WHERE products.status = $1::VARCHAR",
+    "calls": 3107,
+    "total_exec_ms": 719.669,
+    "mean_exec_ms": 0.2316,
+    "rows": 3107
+   },
+   {
+    "query": "SELECT count(*) AS count_1 FROM products WHERE products.status = $1::VARCHAR",
+    "calls": 2051,
+    "total_exec_ms": 643.776,
+    "mean_exec_ms": 0.3139,
+    "rows": 2051
+   },
+   {
+    "query": "SELECT count(*) AS count_1 FROM products WHERE products.status = $1::VARCHAR",
+    "calls": 1288,
+    "total_exec_ms": 396.863,
+    "mean_exec_ms": 0.3081,
+    "rows": 1288
+   },
+   {
+    "query": "SELECT products.name, sum(order_items.quantity) AS sum_1, sum(order_items.quantity * order_items.unit_price) AS sum_2 FROM order_items JOIN orders ON orders.id = order_items.order_id JOIN products ON products.id = order_",
+    "calls": 466,
+    "total_exec_ms": 317.714,
+    "mean_exec_ms": 0.6818,
+    "rows": 2272
+   },
+   {
+    "query": "SELECT products.name, sum(order_items.quantity) AS sum_1, sum(order_items.quantity * order_items.unit_price) AS sum_2 FROM order_items JOIN orders ON orders.id = order_items.order_id JOIN products ON products.id = order_",
+    "calls": 1292,
+    "total_exec_ms": 302.916,
+    "mean_exec_ms": 0.2345,
+    "rows": 6312
+   },
+   {
+    "query": "SELECT count(*) AS count_1 FROM products WHERE products.status = $1::VARCHAR",
+    "calls": 1027,
+    "total_exec_ms": 252.508,
+    "mean_exec_ms": 0.2459,
+    "rows": 1027
+   },
+   {
+    "query": "SELECT count(*) AS count_1 FROM products WHERE products.status = $1::VARCHAR",
+    "calls": 1032,
+    "total_exec_ms": 240.563,
+    "mean_exec_ms": 0.2331,
+    "rows": 1032
+   },
+   {
+    "query": "INSERT INTO order_items (order_id, product_id, quantity, unit_price) SELECT p0::INTEGER, p1::INTEGER, p2::INTEGER, p3::NUMERIC(10, 2) FROM (VALUES ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::NUMERIC(10, 2), $9), ($5::INT",
+    "calls": 776,
+    "total_exec_ms": 239.463,
+    "mean_exec_ms": 0.3086,
+    "rows": 1552
+   },
+   {
+    "query": "SELECT products.name, sum(order_items.quantity) AS sum_1, sum(order_items.quantity * order_items.unit_price) AS sum_2 FROM order_items JOIN orders ON orders.id = order_items.order_id JOIN products ON products.id = order_",
+    "calls": 1069,
+    "total_exec_ms": 213.017,
+    "mean_exec_ms": 0.1993,
+    "rows": 5196
+   },
+   {
+    "query": "SELECT products.name, sum(order_items.quantity) AS sum_1, sum(order_items.quantity * order_items.unit_price) AS sum_2 FROM order_items JOIN orders ON orders.id = order_items.order_id JOIN products ON products.id = order_",
+    "calls": 893,
+    "total_exec_ms": 203.913,
+    "mean_exec_ms": 0.2283,
+    "rows": 4383
+   },
+   {
+    "query": "INSERT INTO order_items (order_id, product_id, quantity, unit_price) SELECT p0::INTEGER, p1::INTEGER, p2::INTEGER, p3::NUMERIC(10, 2) FROM (VALUES ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::NUMERIC(10, 2), 0), ($5::INTE",
+    "calls": 878,
+    "total_exec_ms": 201.105,
+    "mean_exec_ms": 0.229,
+    "rows": 1756
+   },
+   {
+    "query": "SELECT count(*) AS count_1 FROM products WHERE products.status = $1::VARCHAR",
+    "calls": 794,
+    "total_exec_ms": 200.304,
+    "mean_exec_ms": 0.2523,
+    "rows": 794
+   },
+   {
+    "query": "SELECT products.id, products.name, products.description, products.price, products.status, products.created_at FROM products WHERE products.status = $1::VARCHAR ORDER BY products.id LIMIT $2::INTEGER OFFSET $3::INTEGER",
+    "calls": 3106,
+    "total_exec_ms": 193.833,
+    "mean_exec_ms": 0.0624,
+    "rows": 15530
+   },
+   {
+    "query": "SELECT count(*) AS count_1 FROM products WHERE products.status = $1::VARCHAR",
+    "calls": 599,
+    "total_exec_ms": 158.584,
+    "mean_exec_ms": 0.2647,
+    "rows": 599
+   },
+   {
+    "query": "SELECT count(*) AS count_1 FROM products WHERE products.status = $1::VARCHAR",
+    "calls": 501,
+    "total_exec_ms": 157.138,
+    "mean_exec_ms": 0.3136,
+    "rows": 501
+   },
+   {
+    "query": "SELECT products.name, sum(order_items.quantity) AS sum_1, sum(order_items.quantity * order_items.unit_price) AS sum_2 FROM order_items JOIN orders ON orders.id = order_items.order_id JOIN products ON products.id = order_",
+    "calls": 353,
+    "total_exec_ms": 150.044,
+    "mean_exec_ms": 0.4251,
+    "rows": 1737
+   },
+   {
+    "query": "INSERT INTO orders (user_id, status, total, created_at) VALUES ($1::INTEGER, $2::VARCHAR, $3::NUMERIC(12, 2), $4::TIMESTAMP WITH TIME ZONE) RETURNING orders.id",
+    "calls": 879,
+    "total_exec_ms": 147.117,
+    "mean_exec_ms": 0.1674,
+    "rows": 879
+   },
+   {
+    "query": "INSERT INTO order_items (order_id, product_id, quantity, unit_price) SELECT p0::INTEGER, p1::INTEGER, p2::INTEGER, p3::NUMERIC(10, 2) FROM (VALUES ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::NUMERIC(10, 2), 0), ($5::INTE",
+    "calls": 570,
+    "total_exec_ms": 134.531,
+    "mean_exec_ms": 0.236,
+    "rows": 1140
+   },
+   {
+    "query": "INSERT INTO orders (user_id, status, total, created_at) VALUES ($1::INTEGER, $2::VARCHAR, $3::NUMERIC(12, 2), $4::TIMESTAMP WITH TIME ZONE) RETURNING orders.id",
+    "calls": 775,
+    "total_exec_ms": 130.439,
+    "mean_exec_ms": 0.1683,
+    "rows": 775
+   },
+   {
+    "query": "SELECT users.id, users.email, users.status, users.created_at FROM users WHERE users.id = $1::INTEGER",
+    "calls": 3007,
+    "total_exec_ms": 126.271,
+    "mean_exec_ms": 0.042,
+    "rows": 3007
+   },
+   {
+    "query": "SELECT order_items.order_id, order_items.id, order_items.product_id, order_items.quantity, order_items.unit_price FROM order_items WHERE order_items.order_id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER)",
+    "calls": 1800,
+    "total_exec_ms": 123.729,
+    "mean_exec_ms": 0.0687,
+    "rows": 18597
+   },
+   {
+    "query": "SELECT order_items.order_id, order_items.id, order_items.product_id, order_items.quantity, order_items.unit_price FROM order_items WHERE order_items.order_id IN ($1 /*, ... */)",
+    "calls": 1412,
+    "total_exec_ms": 113.083,
+    "mean_exec_ms": 0.0801,
+    "rows": 14609
+   },
+   {
+    "query": "SELECT users.id, users.email, users.status, users.created_at FROM users WHERE users.id = $1::INTEGER",
+    "calls": 2405,
+    "total_exec_ms": 107.914,
+    "mean_exec_ms": 0.0449,
+    "rows": 2405
+   }
+  ]
+ },
+ "docker_stats": [
+  {
+   "name": "bench-postgres",
+   "cpu_percent": "162.84%",
+   "mem_usage": "1.062GiB / 7.816GiB",
+   "mem_percent": "13.59%"
+  },
+  {
+   "name": "bench-redis-l33",
+   "cpu_percent": "0.44%",
+   "mem_usage": "7.203MiB / 7.816GiB",
+   "mem_percent": "0.09%"
+  }
+ ]
+}

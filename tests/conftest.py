@@ -35,10 +35,24 @@ def redis_client() -> redis.Redis:
     return redis.Redis.from_url(REDIS_URL, socket_timeout=5, socket_connect_timeout=5)
 
 
-def auth_headers(user_id: int, ip: str | None = None, **extra: str) -> dict[str, str]:
+def auth_headers(
+    user_id: int,
+    ip: str | None = None,
+    *,
+    tenant_id: int | None = None,
+    account_id: int | None = None,
+    api_key_id: int | None = None,
+    **extra: str,
+) -> dict[str, str]:
     from app.common.auth import make_token
 
-    h = {"Authorization": f"Bearer {make_token(user_id)}"}
+    token = make_token(
+        user_id,
+        tenant_id=tenant_id,
+        account_id=account_id,
+        api_key_id=api_key_id,
+    )
+    h = {"Authorization": f"Bearer {token}"}
     if ip:
         h["X-Forwarded-For"] = ip
     h.update(extra)
