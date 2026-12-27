@@ -217,6 +217,50 @@ def pg_section(runs: list[dict[str, Any]]) -> list[str]:
     return lines
 
 
+def marker_replace(text: str, name: str, body: list[str]) -> str:
+    start, end = f"<!-- {name}_START -->", f"<!-- {name}_END -->"
+    if start in text and end in text:
+        a = text.index(start) + len(start)
+        b = text.index(end)
+        text = text[:a] + "\n" + "\n".join(body) + "\n" + text[b:]
+    return text
+
+
+def fill_report(runs: list[dict[str, Any]]) -> None:
+    path = ROOT / "results.md"
+    if not path.exists():
+        return
+    text = path.read_text()
+    core = [r for r in runs if r["config"]["tag"] == "core-fast"]
+    vus = [r for r in runs if r["config"]["tag"] == "vus-fast"]
+    workers = [r for r in runs if r["config"]["tag"] == "workers-fast"]
+    perf: list[str] = []
+    if core:
+        perf.append("### Core comparison (VUs=50, 1 worker) — scenarios A–F, H")
+        perf.append("")
+        perf.append("One `core-fast` run each. Scenario G is the 2xx/429 split shown in the rejecting rows (`ip`, `user`, `dual`).")
+        perf.append("")
+        perf.extend(table(core))
+        perf.append("")
+    if vus:
+        perf.append("### Concurrency sweep (1 worker; modes IP / user / dual)")
+        perf.append("")
+        perf.append("2 s warm-up + 5 s measure; no quota is exhausted in this window at these VUs (5 s × ≈550 RPS < 50 IP × 300/min), so all requests are 2xx. Redis usec/call is server-wide across the 3 parallel mode jobs (approximate); throughput and latency are per run.")
+        perf.append("")
+        perf.extend(table(vus, show_vus=True))
+        perf.append("")
+    if workers:
+        perf.append("### Worker sweep (VUs=50, IP mode)")
+        perf.append("")
+        perf.append("3 s warm-up + 8 s measure, sequential. `workers` is Uvicorn `--workers`.")
+        perf.append("")
+        perf.extend(table(workers, show_workers=True))
+        perf.append("")
+    text = marker_replace(text, "PERF_TABLES", perf)
+    text = marker_replace(text, "DB_TABLES", pg_section(runs))
+    path.write_text(text)
+
+
 def main() -> None:
     global OUT_TEXT
     runs = load()
@@ -258,6 +302,7 @@ def main() -> None:
     OUT_TEXT.extend(pg_section(runs))
     OUT_TEXT.append("")
     OUT.write_text("\n".join(OUT_TEXT) + "\n")
+    fill_report(runs)
     print(f"wrote {OUT} from {len(runs)} runs")
 
 

@@ -126,7 +126,9 @@ uv run python scripts/run_benchmarks.py --tag core-full \
 
 Raw output is under `results/raw/<tag>/<candidate>-<mode>-v<vus>-w<workers>-r<repeat>/`
 (`result.json` plus `summary.json`, logs, per-worker sampler files).
-`python scripts/summarize.py` builds the tables in `REPORT.md` from those files.
+`uv run python scripts/summarize.py` writes `summary.md` and fills the tables
+in `results.md`. The shortened fast-track matrix used for `results.md` is in
+`scripts/fasttrack.sh`.
 
 Out-of-band metrics per run: k6 2xx/429/other counts, throughput and latency;
 uvicorn process-tree CPU and RSS sampled each second; per-worker event-loop lag

@@ -19,9 +19,11 @@ maintenance risk for this codebase:
 - The glue is small, typed, and tested here: identity keys (`client_ip`,
   signed-user id with `anon:{ip}` fallback), explicit per-route scopes,
   sequential rule evaluation, 429 body, fail-open/closed policy.
-- The measured overhead at 50 VUs with no rejections is small: throughput was
-  at baseline level and fast-path latency stayed close to baseline (see
-  `core-fast` in `summary.md`), with Redis server time around 5–8 µs/call.
+- The measured overhead at 50 VUs is small on the no-rejection path: 844 RPS
+  (`minimal`) and 764 RPS (`high`) vs 931 RPS baseline, with p95 2xx ≈101–111 ms
+  vs 81 ms baseline (single run, shared host). `endpoint` (more rules) was
+  slowest here at 607 RPS vs 725 SDK / 659 SlowAPI. Redis server time was
+  ≈7–12 µs/call (`evalsha`+`incrby`).
 
 Accept its known limits: separate rules are not atomic with each other, the
 counter increments on rejected attempts too, and 429 headers/Retry-After are
@@ -36,8 +38,9 @@ dependency:
   policy, middleware/global limiter, and route dependencies.
 - Best Redis path on Redis ≥ 8.8 via atomic `INCREX` + `PTTL` (~1–2.5 µs/call
   server-side here); it falls back to Lua after a one-time probe on older Redis.
-- Under rejection load it is the fastest of the three here because rejections
-  stay in middleware/dependency code and don't touch DB handlers.
+- Under rejection load it is the fastest in `ip` (4076 vs 3268 limits / 964
+  SlowAPI RPS) and `dual` (6064 vs 4360 / 1240); in `user`, `limits` direct was
+  slightly higher (4113 vs 3643).
 
 Watch out for: default global middleware runs before auth (use route
 dependencies for per-user policies), default scope is the route template so

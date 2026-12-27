@@ -26,11 +26,6 @@ run_bench bench_p3 3 --tag vus-fast --candidates redis_sdk,slowapi,limits_direct
   --vus 1,10,20,100,250 --workers 1 --repeats 1 --warmup 2 --measure 5 --cooldown 1 > results/vus-dual.log 2>&1 &
 wait
 
-run_bench bench_p1 1 --tag workers-fast --candidates baseline,redis_sdk --modes ip \
-  --vus 50 --workers 1,2,4 --repeats 1 --warmup 3 --measure 8 --cooldown 1 > results/workers-p1.log 2>&1 &
-run_bench bench_p2 2 --tag workers-fast --candidates slowapi --modes ip \
-  --vus 50 --workers 1,2,4 --repeats 1 --warmup 3 --measure 8 --cooldown 1 > results/workers-p2.log 2>&1 &
-run_bench bench_p3 3 --tag workers-fast --candidates limits_direct --modes ip \
-  --vus 50 --workers 1,2,4 --repeats 1 --warmup 3 --measure 8 --cooldown 1 > results/workers-p3.log 2>&1 &
-wait
+run_bench bench 0 --tag workers-fast --candidates baseline,redis_sdk,slowapi,limits_direct --modes ip \
+  --vus 50 --workers 1,2,4 --repeats 1 --warmup 3 --measure 8 --cooldown 1 > results/workers-fast.log 2>&1
 echo "fasttrack done"

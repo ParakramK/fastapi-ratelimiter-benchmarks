@@ -1,0 +1,295 @@
+{
+ "config": {
+  "tag": "core-fast",
+  "candidate": "baseline",
+  "scenario": "A",
+  "mode": "off",
+  "vus": 50,
+  "workers": 1,
+  "repeat": 1,
+  "warmup": 8,
+  "measure": 20,
+  "cooldown": 2
+ },
+ "run_dir": "results/raw/core-fast/baseline-off-v50-w1-r1",
+ "timestamp_utc": "2026-12-26T18:39:47.522508+00:00",
+ "k6_exit_code": 0,
+ "k6_elapsed_s": 30.64,
+ "k6_stderr_tail": "",
+ "summary": {
+  "scenario": "A",
+  "vus": 50,
+  "warmup_s": 8,
+  "measure_s": 20,
+  "cooldown_s": 2,
+  "measured_requests": 18611,
+  "ok": 18611,
+  "limited_429": 0,
+  "other": 0,
+  "rps_total": 930.55,
+  "rps_ok": 930.55,
+  "rps_429": 0,
+  "lat_ok_ms": {
+   "count": 18611,
+   "avg": 53.59101649562118,
+   "min": 13.94,
+   "med": 51.964,
+   "max": 152.816,
+   "p90": 73.038,
+   "p95": 81.18849999999999,
+   "p99": 96.5008
+  },
+  "lat_429_ms": {
+   "count": 0
+  },
+  "lat_other_ms": {
+   "count": 0
+  },
+  "endpoints": {
+   "products": 6469,
+   "users_me": 3759,
+   "orders_get": 3740,
+   "orders_post": 1857,
+   "dashboard": 2786
+  },
+  "iterations": 27696,
+  "test_run_duration_ms": 30034.915
+ },
+ "monitor": {
+  "samples": 30,
+  "procs": 1,
+  "cpu_percent_mean": 99.0,
+  "cpu_percent_max": 99.9,
+  "rss_mb_mean": 80.2,
+  "rss_mb_max": 80.7
+ },
+ "workers_metrics": [
+  {
+   "pid": 31523,
+   "loop_lag_ms": {
+    "samples": 560,
+    "mean": 4.417,
+    "p95": 8.843,
+    "p99": 25.125,
+    "max": 33.592
+   },
+   "db_pool": {
+    "pool_size": 10,
+    "max_checkedout": 20,
+    "max_overflow": 10
+   }
+  }
+ ],
+ "redis_before": {
+  "used_memory_bytes": 1405528,
+  "used_memory_human": "1.34M"
+ },
+ "redis_after": {
+  "used_memory_bytes": 1505856,
+  "used_memory_peak_bytes": 7312024,
+  "connected_clients": 1,
+  "total_commands_processed": 23,
+  "keyspace_hits": 0,
+  "keyspace_misses": 0,
+  "rejected_connections": 0,
+  "evicted_keys": 0,
+  "slowlog_len": 5,
+  "commands": {}
+ },
+ "postgres": {
+  "db_size_bytes": 20485823,
+  "orders_count": 22771,
+  "connections": 1,
+  "statements": [
+   {
+    "query": "SELECT count(*) AS count_1 FROM products WHERE products.status = $1::VARCHAR",
+    "calls": 9681,
+    "total_exec_ms": 2103737.44,
+    "mean_exec_ms": 0.2173,
+    "rows": 9681
+   },
+   {
+    "query": "SELECT products.name, sum(order_items.quantity) AS sum_1, sum(order_items.quantity * order_items.unit_price) AS sum_2 FROM order_items JOIN orders ON orders.id = order_items.order_id JOIN products ON products.id = order_",
+    "calls": 4218,
+    "total_exec_ms": 664960.01,
+    "mean_exec_ms": 0.1576,
+    "rows": 20654
+   },
+   {
+    "query": "INSERT INTO order_items (order_id, product_id, quantity, unit_price) SELECT p0::INTEGER, p1::INTEGER, p2::INTEGER, p3::NUMERIC(10, 2) FROM (VALUES ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::NUMERIC(10, 2), $9), ($5::INT",
+    "calls": 2771,
+    "total_exec_ms": 245471.06,
+    "mean_exec_ms": 0.0886,
+    "rows": 5542
+   },
+   {
+    "query": "INSERT INTO orders (user_id, status, total, created_at) VALUES ($1::INTEGER, $2::VARCHAR, $3::NUMERIC(12, 2), $4::TIMESTAMP WITH TIME ZONE) RETURNING orders.id",
+    "calls": 2771,
+    "total_exec_ms": 197588.71,
+    "mean_exec_ms": 0.0713,
+    "rows": 2771
+   },
+   {
+    "query": "SELECT count(*) AS count_1 FROM orders WHERE orders.user_id = $1::INTEGER",
+    "calls": 5524,
+    "total_exec_ms": 181892.48,
+    "mean_exec_ms": 0.0329,
+    "rows": 5524
+   },
+   {
+    "query": "SELECT count(orders.id) AS count_1, coalesce(sum(orders.total), $1::INTEGER) AS coalesce_1, count(CASE WHEN (orders.status IN ($2 /*, ... */)) THEN $3::INTEGER END) AS count_2 FROM orders WHERE orders.user_id = $4::INTEG",
+    "calls": 4218,
+    "total_exec_ms": 154003.12,
+    "mean_exec_ms": 0.0365,
+    "rows": 4218
+   },
+   {
+    "query": "SELECT products.id, products.name, products.description, products.price, products.status, products.created_at FROM products WHERE products.status = $1::VARCHAR ORDER BY products.id LIMIT $2::INTEGER OFFSET $3::INTEGER",
+    "calls": 9681,
+    "total_exec_ms": 133176.26,
+    "mean_exec_ms": 0.0138,
+    "rows": 48401
+   },
+   {
+    "query": "SELECT order_items.order_id, order_items.id, order_items.product_id, order_items.quantity, order_items.unit_price FROM order_items WHERE order_items.order_id IN ($1 /*, ... */)",
+    "calls": 5502,
+    "total_exec_ms": 129225.1,
+    "mean_exec_ms": 0.0235,
+    "rows": 55530
+   },
+   {
+    "query": "SELECT orders.status, count(orders.id) AS count_1 FROM orders WHERE orders.user_id = $1::INTEGER GROUP BY orders.status",
+    "calls": 4218,
+    "total_exec_ms": 126487.16,
+    "mean_exec_ms": 0.03,
+    "rows": 11428
+   },
+   {
+    "query": "SELECT orders.id, orders.user_id, orders.status, orders.total, orders.created_at FROM orders WHERE orders.user_id = $1::INTEGER ORDER BY orders.created_at DESC, orders.id DESC LIMIT $2::INTEGER OFFSET $3::INTEGER",
+    "calls": 5524,
+    "total_exec_ms": 109172.46,
+    "mean_exec_ms": 0.0198,
+    "rows": 27096
+   },
+   {
+    "query": "SELECT users.id, users.email, users.status, users.created_at FROM users WHERE users.id = $1::INTEGER",
+    "calls": 9721,
+    "total_exec_ms": 105782.36,
+    "mean_exec_ms": 0.0109,
+    "rows": 9721
+   },
+   {
+    "query": "SELECT orders.id, orders.user_id, orders.status, orders.total, orders.created_at FROM orders WHERE orders.user_id = $1::INTEGER ORDER BY orders.created_at DESC, orders.id DESC LIMIT $2::INTEGER",
+    "calls": 4218,
+    "total_exec_ms": 75997.46,
+    "mean_exec_ms": 0.018,
+    "rows": 20636
+   },
+   {
+    "query": "SELECT products.id, products.name, products.description, products.price, products.status, products.created_at FROM products WHERE products.id IN ($1 /*, ... */)",
+    "calls": 2771,
+    "total_exec_ms": 43195.95,
+    "mean_exec_ms": 0.0156,
+    "rows": 5542
+   },
+   {
+    "query": "ROLLBACK",
+    "calls": 24927,
+    "total_exec_ms": 7199.83,
+    "mean_exec_ms": 0.0003,
+    "rows": 0
+   },
+   {
+    "query": "BEGIN",
+    "calls": 27698,
+    "total_exec_ms": 7054.66,
+    "mean_exec_ms": 0.0003,
+    "rows": 0
+   },
+   {
+    "query": "SELECT pg_database_size(current_database())",
+    "calls": 1,
+    "total_exec_ms": 1613.83,
+    "mean_exec_ms": 1.6138,
+    "rows": 1
+   },
+   {
+    "query": "SELECT count(*) FROM orders",
+    "calls": 1,
+    "total_exec_ms": 1436.37,
+    "mean_exec_ms": 1.4364,
+    "rows": 1
+   },
+   {
+    "query": "COMMIT",
+    "calls": 2771,
+    "total_exec_ms": 895.58,
+    "mean_exec_ms": 0.0003,
+    "rows": 0
+   },
+   {
+    "query": "SELECT order_items.order_id, order_items.id, order_items.product_id, order_items.quantity, order_items.unit_price FROM order_items WHERE order_items.order_id IN ($1::INTEGER)",
+    "calls": 20,
+    "total_exec_ms": 238.75,
+    "mean_exec_ms": 0.0119,
+    "rows": 64
+   },
+   {
+    "query": "SELECT count(*) FROM pg_stat_activity WHERE datname = current_database()",
+    "calls": 1,
+    "total_exec_ms": 125.04,
+    "mean_exec_ms": 0.125,
+    "rows": 1
+   },
+   {
+    "query": "SELECT pg_stat_statements_reset()",
+    "calls": 1,
+    "total_exec_ms": 69.0,
+    "mean_exec_ms": 0.069,
+    "rows": 1
+   },
+   {
+    "query": "select current_schema()",
+    "calls": 1,
+    "total_exec_ms": 18.42,
+    "mean_exec_ms": 0.0184,
+    "rows": 1
+   },
+   {
+    "query": "select pg_catalog.version()",
+    "calls": 1,
+    "total_exec_ms": 11.67,
+    "mean_exec_ms": 0.0117,
+    "rows": 1
+   },
+   {
+    "query": "show transaction isolation level",
+    "calls": 1,
+    "total_exec_ms": 5.75,
+    "mean_exec_ms": 0.0057,
+    "rows": 0
+   },
+   {
+    "query": "show standard_conforming_strings",
+    "calls": 1,
+    "total_exec_ms": 1.71,
+    "mean_exec_ms": 0.0017,
+    "rows": 0
+   }
+  ]
+ },
+ "docker_stats": [
+  {
+   "name": "bench-postgres",
+   "cpu_percent": "0.03%",
+   "mem_usage": "62.99MiB / 7.816GiB",
+   "mem_percent": "0.79%"
+  },
+  {
+   "name": "bench-redis",
+   "cpu_percent": "0.27%",
+   "mem_usage": "9.82MiB / 7.816GiB",
+   "mem_percent": "0.12%"
+  }
+ ]
+}

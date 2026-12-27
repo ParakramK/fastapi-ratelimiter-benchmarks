@@ -1,0 +1,1 @@
+{"pid": 33674, "loop_lag_ms": {"samples": 160, "mean": 1.677, "p95": 3.665, "p99": 4.8, "max": 15.314}, "db_pool": {"pool_size": 10, "max_checkedout": 9, "max_overflow": 0}}
